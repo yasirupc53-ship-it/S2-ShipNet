@@ -1,15 +1,23 @@
 # Citation
 
-Please cite the associated S²-ShipNet paper. Replace all placeholders with the exact accepted article metadata before publishing.
+The reviewed manuscript is titled:
+
+**S²-ShipNet: Scattering-Guided Self-Supervised Learning for SAR Ship Detection from Large-Scale Unlabeled Data**
+
+Muhammad Yasir, Shanwei Liu, Fernando J. Aguilar, Manuel A. Aguilar, Mingming Xu, Saied Pirasteh, Ahmed Shaharyar Khwaja, Yi Qi, and Weimin Huang.
+
+Journal: *Pattern Recognition*.
+
+The title and author order above follow the reviewed manuscript, not an independently verified publisher record. Check the exact accepted title, publication year, DOI, and final author order against the publisher's metadata before replacing the placeholders below. No DOI or publication year is invented.
 
 ```bibtex
 @article{s2shipnet,
-  title   = {Scattering-Guided Self-Supervised Learning for SAR Ship Detection from Large-Scale Unlabeled Data},
-  author  = {REPLACE_WITH_PUBLISHED_AUTHOR_LIST},
+  title   = {S²-ShipNet: Scattering-Guided Self-Supervised Learning for SAR Ship Detection from Large-Scale Unlabeled Data},
+  author  = {Yasir, Muhammad and Liu, Shanwei and Aguilar, Fernando J. and Aguilar, Manuel A. and Xu, Mingming and Pirasteh, Saied and Khwaja, Ahmed Shaharyar and Qi, Yi and Huang, Weimin},
   journal = {Pattern Recognition},
   year    = {REPLACE_WITH_PUBLICATION_YEAR},
   doi     = {REPLACE_WITH_PUBLISHED_DOI}
 }
 ```
 
-Suggested repository title (not a claim about the official article title): S²-ShipNet — Scattering-Aware Self-Supervised Learning for SAR Ship Detection.
+The archived implementation and aggregate metrics correspond to the documented experiments in this repository. The authors should ensure that any revised results and experimental protocols are disclosed to the journal before publication.

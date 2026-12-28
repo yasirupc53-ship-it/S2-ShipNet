@@ -1,0 +1,3 @@
+# Preserve the exact bytes of historical source and aggregate records.
+# Newlines must not be automatically normalized by Git.
+* -text

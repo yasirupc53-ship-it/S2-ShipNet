@@ -1,0 +1,872 @@
+{
+  "schema": 1,
+  "file_count": 173,
+  "description": "Reviewed archive files; manifest excludes itself",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "8e75e227902326b08d4958a08bbfc5fdbebe9e60f023e9ad7aa908e56d103724",
+      "bytes": 135
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "40488cad40c42865e1227c2430288ccd79b62587b52f9340fe17a39a76369bda",
+      "bytes": 920
+    },
+    {
+      "path": "CITATION.md",
+      "sha256": "277cd153881f95ca3999e381bd4890fdb7bac6d849d4c21aadc7f4084a0cf5a5",
+      "bytes": 1363
+    },
+    {
+      "path": "LICENSE_NOT_SET.md",
+      "sha256": "9e3fe3188740014b860e96939077f781faecfa0c16380889e6ad5a7deb833a0c",
+      "bytes": 143
+    },
+    {
+      "path": "README.md",
+      "sha256": "85b08112223e7f8133bb7bc77fd66826c61774f9ea8f496b7e80647391698d60",
+      "bytes": 14240
+    },
+    {
+      "path": "analyze_s2shipnet_tables8_9_v1.py",
+      "sha256": "0a9f9fa0cbe76d5431665244138ffe6f85cf9b6bf44ecd4b480809aaf0fb010f",
+      "bytes": 16406
+    },
+    {
+      "path": "analyze_s2shipnet_tables8_9_v2.py",
+      "sha256": "a9aaa94882cb4427fc53790102bb959afd5556aa8ee2656ee2298e1f61ea2bd7",
+      "bytes": 16433
+    },
+    {
+      "path": "audit_near_duplicate_lineage.py",
+      "sha256": "7a498cecff3c2cda901bcc129b3e100f2cc75c2f497f5fefe0250a7d0c13b947",
+      "bytes": 2834
+    },
+    {
+      "path": "audit_pilot_templates.py",
+      "sha256": "f925a2d0bbaf552b462a36a0c7399bae1919e0d5e564ba9d0a0f271676fae5f1",
+      "bytes": 1512
+    },
+    {
+      "path": "audit_stage1_parent_leakage.py",
+      "sha256": "b604c86ff2ff7ad9c8df2ef8f75b2ca9ac10d04280b05fc4bedb8d1fcc7e01dd",
+      "bytes": 1656
+    },
+    {
+      "path": "audit_synthetic_928.py",
+      "sha256": "b04296e202517d731b70c5e28984b761e798a11a29b06c0357a38bbfdcdac067",
+      "bytes": 6345
+    },
+    {
+      "path": "audit_synthetic_pilot.py",
+      "sha256": "9a9bc85aa1496d11d687ff5176e8eb09b538e3fac8bb787dc59abe2165560ed9",
+      "bytes": 4269
+    },
+    {
+      "path": "benchmark_s2shipnet_table11_v1.py",
+      "sha256": "1d5c9249f856fa690a9a0d9034bbb9c276cda07cb79c3152d2295ff096d05b36",
+      "bytes": 10841
+    },
+    {
+      "path": "build_s2shipnet_final_dataset.py",
+      "sha256": "03470ca724aac2ec27822d95630a18227385eea66b072ea9bb93a4b519f57860",
+      "bytes": 10987
+    },
+    {
+      "path": "build_s2shipnet_final_dataset_v2.py",
+      "sha256": "75fee4c7459a5868903cd594eba65c09ebdd26a96fd1f36f84e62bf8a05235e8",
+      "bytes": 11072
+    },
+    {
+      "path": "consolidate_parent_scene_review.py",
+      "sha256": "fb12ae9dc57711415182798496e3e20936d518365436a7c2254a4dd8f9e80174",
+      "bytes": 3686
+    },
+    {
+      "path": "continue_s2shipnet_table2_earlystop_v1.py",
+      "sha256": "baa78aefa56f9a24b9e975fe3e54ef88a6ee5b2fe74b1e7061b59f1f297b7072",
+      "bytes": 17194
+    },
+    {
+      "path": "coordinate_consistency_audit.py",
+      "sha256": "17c82d6d90e05ca3a5947b4d892e3b0cc40184aa84c6708866313e8501985610",
+      "bytes": 3125
+    },
+    {
+      "path": "create_fig_s2_real_synthetic_pairs.py",
+      "sha256": "c64b629b3847261559c6489bceb0da023e3cbf5695c9aa6b1018ad5825494d61",
+      "bytes": 8689
+    },
+    {
+      "path": "create_fig_s3_synthetic_gallery.py",
+      "sha256": "bebfb9177f3daf9d02926bdd0ec8dc3e1e44168f29bfa3930832a7802ed5dfcd",
+      "bytes": 5416
+    },
+    {
+      "path": "create_verified_training_templates.py",
+      "sha256": "9dbfada079e55cc2fa3472f6c77469f7e0a09a4da3ca7d9dc65b5d731f12cf22",
+      "bytes": 1867
+    },
+    {
+      "path": "docs/RELEASE_REVIEW.md",
+      "sha256": "d4a9caaf5d2f364da1f6ac23ab3c768a8cd3766e57b35f9e0826134504284efd",
+      "bytes": 5168
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "sha256": "b7391d3ae84d61d46755d6b3e3f41bbf3cdd240b2415947612b791ecb7a1d101",
+      "bytes": 9397
+    },
+    {
+      "path": "evaluate_s2shipnet_ssdd_table_s1_v1.py",
+      "sha256": "8fe656216ac2d1a11444f01a2f5713c929cd6fbdd519d0cbe8b16a4c58f84fe2",
+      "bytes": 18690
+    },
+    {
+      "path": "evaluate_s2shipnet_table10_v1.py",
+      "sha256": "c30451586581b9306869293de108efa84d1982e2b8a99d5f08807b7b468c16e3",
+      "bytes": 17995
+    },
+    {
+      "path": "evaluate_s2shipnet_table2_v1.py",
+      "sha256": "7b559be638d85d7a18ba3f1eb2ea325ab6058a4657957923808750b890d0023f",
+      "bytes": 19338
+    },
+    {
+      "path": "evaluate_s2shipnet_table5_v1.py",
+      "sha256": "e0c8237cc4538fdb9f2f9dcd33d6f94b7e42c24f2e2f40b12a0741a55cb1155a",
+      "bytes": 10634
+    },
+    {
+      "path": "evaluate_s2shipnet_tables3_4_v1.py",
+      "sha256": "8165118c9edb747b8aa3223965d5dd609cf437f3079f533546b12d8db10ddbfd",
+      "bytes": 17446
+    },
+    {
+      "path": "final_five_annotation_check.py",
+      "sha256": "c8d3f79272d9413b7e4301de1d09e2d085c6750a567324011e22d189b7ea2c41",
+      "bytes": 781
+    },
+    {
+      "path": "final_parent_scene_integrity_audit.py",
+      "sha256": "ce7b2aea5b2f17dcd032d64d3b77d7912e70486e7940d0967923ec4bda7a162f",
+      "bytes": 5027
+    },
+    {
+      "path": "full_826_integrity_audit.py",
+      "sha256": "ee3204d058b57479a7df2051d176a7fe788f0a4dbd148e4374b92ff9ef2502ec",
+      "bytes": 4628
+    },
+    {
+      "path": "generate_background_review_sheets.py",
+      "sha256": "efd5cfcde88aca1e3671eac72c0ec06c41be95868e0725ff7cc69b4e3dc567b4",
+      "bytes": 2024
+    },
+    {
+      "path": "generate_parent_verified_panels.py",
+      "sha256": "541bbc144639bdf129ff039ead29d9973556add0bff718a39d5af1b9db09c046",
+      "bytes": 5277
+    },
+    {
+      "path": "generate_s2shipnet_fig7_gradcam_v1.py",
+      "sha256": "0cdcc7f2898d89f94673cc8dcf2ead2936f7f171aa19d8f20a5f1364d5ca3656",
+      "bytes": 14960
+    },
+    {
+      "path": "generate_s2shipnet_fig7_gradcam_v2.py",
+      "sha256": "91fa9c1671a574c717f3343eb66036b881348024ed1b45dacd285b5478ce3b1a",
+      "bytes": 8572
+    },
+    {
+      "path": "generate_s2shipnet_fig7_v1.py",
+      "sha256": "ad90eb8d690cf8fbe8fcc6140df3497f7689585f127d5ce8c0f7cfef025eb132",
+      "bytes": 13684
+    },
+    {
+      "path": "generate_s2shipnet_qualitative_v1.py",
+      "sha256": "61d6ed090472361aadbc113f77420190a11315f050d0a0ffb489425b6fbddbea",
+      "bytes": 13393
+    },
+    {
+      "path": "generate_s2shipnet_synthetic_v1.py",
+      "sha256": "f17ea3b5d0e0991e95842a344aaed6e1e7c808ccd987282236a5837c0c800fd2",
+      "bytes": 9227
+    },
+    {
+      "path": "inspect_approved_background_provenance.py",
+      "sha256": "47fbecbd1c386ec3f01ac17d1787e167545317d38d94a59358fb8b46832ed1e7",
+      "bytes": 1051
+    },
+    {
+      "path": "inspect_final_background_status.py",
+      "sha256": "c563e2fe7fea8fba87a680bfdfeb307128b9e38ba33594b9594ec21d28a3fb4c",
+      "bytes": 1518
+    },
+    {
+      "path": "inspect_final_split_structure.py",
+      "sha256": "42ffb91de378935dea5ae9a955b989df77a09abe92f72a410a1622ca8bb5532b",
+      "bytes": 737
+    },
+    {
+      "path": "inspect_generation_code.py",
+      "sha256": "c789c95ff7ea95a39680c800dc84422991ea0fc4a6ccf7ae911ca9449e648c90",
+      "bytes": 728
+    },
+    {
+      "path": "inspect_near_duplicate_pairs.py",
+      "sha256": "8bc87e939fafcf4318e9baf68f643ddc177753ec185ae280ad86f1e994541a65",
+      "bytes": 2672
+    },
+    {
+      "path": "inspect_placement_audit_results.py",
+      "sha256": "a756e92cafd868e0ea0203a83f57b1ef63e925cc40c7a76b717568cf068561a3",
+      "bytes": 1510
+    },
+    {
+      "path": "inspect_placement_pipeline.py",
+      "sha256": "ddbff21733062b491ea591d95e4f5f0f2db5b29621a0fbebed0ba75f58ab2bd9",
+      "bytes": 805
+    },
+    {
+      "path": "inspect_split_manifests.py",
+      "sha256": "01ebca2439939859c9d2bb97a6356d218d141315b801eafece8251eaa05b9fea",
+      "bytes": 1361
+    },
+    {
+      "path": "inspect_stage2_workspace.py",
+      "sha256": "7e72abdedae6dded53df250d77494ae3e833d42fc6b09ed956f45ef6f14a69fc",
+      "bytes": 1173
+    },
+    {
+      "path": "inspect_synthetic_generation_inputs.py",
+      "sha256": "6c59534f944d217bd15712ac5623a7007d0b7f9eb071ab44d1813a02cb33def9",
+      "bytes": 1393
+    },
+    {
+      "path": "inspect_synthetic_pipeline_v1.py",
+      "sha256": "ff5db1305e31926fabccb76a9e9fcf956335db28762e9fd63640a6418646b4a8",
+      "bytes": 1663
+    },
+    {
+      "path": "inspect_three_original_parents.py",
+      "sha256": "942550c8fd55d39b500f905bd2b03e764a17d08dbbb3a0925237175c8e8adb7a",
+      "bytes": 2780
+    },
+    {
+      "path": "inspect_three_original_parents_fixed.py",
+      "sha256": "80f86101e98f33d0c1f06aadf23618210928ec4241bd36f67c76706924cf13e3",
+      "bytes": 1770
+    },
+    {
+      "path": "inspect_uncertain_5.py",
+      "sha256": "5a053c28fed56ecca0a6fb3c3ce1c71767b1038cc36fb3c6497582de91f39e44",
+      "bytes": 3429
+    },
+    {
+      "path": "install_s2shipnet_e2_training_v1.py",
+      "sha256": "65cd0b2558272d058f6eba4ff319a787d6265ad405451a4a8c8bc84ee50de811",
+      "bytes": 17935
+    },
+    {
+      "path": "install_s2shipnet_e2_v1.py",
+      "sha256": "f14be1991e9cab011b61b87e26640f701e625cbd5fb359e4fdb3a5b2dad2d609",
+      "bytes": 15742
+    },
+    {
+      "path": "install_s2shipnet_encoder_comparison_v1.py",
+      "sha256": "d938bf40b5f270ccd9bee1d857344022b1cca0299bc111350e405858bd678b3e",
+      "bytes": 26410
+    },
+    {
+      "path": "inventory_real_sources.py",
+      "sha256": "8802a8d66001ce363f6885456567a9b7632e320b25bc683399d8ed3bfa2f8c65",
+      "bytes": 2410
+    },
+    {
+      "path": "leakage_parent_audit.py",
+      "sha256": "ba8f9d1de5d7f8838a7fba0931fbc44411a1cde494ebfc0aa04886df60318602",
+      "bytes": 4816
+    },
+    {
+      "path": "make_background_contact_sheet.py",
+      "sha256": "903a4ac0ba5f7a4b84efd7985ccf6583eb753086d3be61d5fc9446428b00528b",
+      "bytes": 772
+    },
+    {
+      "path": "make_pilot_contact_sheet.py",
+      "sha256": "de0a6cd5ecedaf878d0bc8c7d06ebf83246709ca793b4a1dbbd211b5a52e1948",
+      "bytes": 1278
+    },
+    {
+      "path": "metrics/provenance.json",
+      "sha256": "b2af983098fd68fb4c3fc9685c9265391d4bdc04932d27d017d8a7d88b32eed8",
+      "bytes": 4054
+    },
+    {
+      "path": "metrics/table10_cross_dataset_test.csv",
+      "sha256": "8bf6a95beedfe6027516d81bfcfb94a305bbfe3b73354818f3cf40daecb8ec54",
+      "bytes": 192
+    },
+    {
+      "path": "metrics/table11_complexity_fp32_batch1.csv",
+      "sha256": "d1c539cd94a4ecaa797b829e8d4506dd04925082c0a518641ba63e88554f7aab",
+      "bytes": 184
+    },
+    {
+      "path": "metrics/table2_sstd_test.csv",
+      "sha256": "b4fd8f62efd5eaf6b6e5f2f7a8af6720773975f693a8262683100f7f52e73b5a",
+      "bytes": 1272
+    },
+    {
+      "path": "metrics/table2_sstd_validation_reported_subset.csv",
+      "sha256": "e6be9f9045cdd1d18867de4d0bd93ebc3935b9315e0402f3106debe14b67974e",
+      "bytes": 375
+    },
+    {
+      "path": "metrics/table3_sstd_test.csv",
+      "sha256": "98a84acb4294160b2a33d265a6c2afd3b48a1cb9d13a65c71b1d4527863deda9",
+      "bytes": 547
+    },
+    {
+      "path": "metrics/table4_sstd_test.csv",
+      "sha256": "863657a586183bdd2705afe380b6df1294de2ef5e0a76db0acde7f35ec80a1f6",
+      "bytes": 692
+    },
+    {
+      "path": "metrics/table5_sstd_test.csv",
+      "sha256": "d43bdef28b05dfc21d3c0f17d2d6bd6cefd376d9495ebcb8e65242a8ab8fab24",
+      "bytes": 802
+    },
+    {
+      "path": "metrics/table5_sstd_validation.csv",
+      "sha256": "760d55152305bfc55ad521958acf916fa9152cd3a45db47988ec26ac636d2753",
+      "bytes": 334
+    },
+    {
+      "path": "metrics/table6_sstd_test.csv",
+      "sha256": "254ded87efebd8a3de79cea27889d909e69add2a83911df0bddb14bc6a40ef99",
+      "bytes": 347
+    },
+    {
+      "path": "metrics/table6_sstd_validation.csv",
+      "sha256": "ff2f5d560a2ebb4fa39eeecece0f92c5f78a2ff8acce405c52d6fd51f8a047cb",
+      "bytes": 179
+    },
+    {
+      "path": "metrics/table7_training_pool_diagnostic.csv",
+      "sha256": "8b75772ad61571c9319368e5e8a8ac362e0ba326b064e64d97ebef3aad928bc5",
+      "bytes": 290
+    },
+    {
+      "path": "metrics/table8_sstd_test.csv",
+      "sha256": "68fb5ecd7ee3478dec240e773ba77c467c55f2e285ec39f34bb8f04155109a21",
+      "bytes": 184
+    },
+    {
+      "path": "metrics/table9_sstd_test.csv",
+      "sha256": "4e349ac249c091cab25a660ea919d4e82ee39e5aefd444f080dd8bbbc0342de3",
+      "bytes": 177
+    },
+    {
+      "path": "metrics/table_s1_ssdd_test.csv",
+      "sha256": "ccec0fb193927242cd7242be2d9682016c9756b2220a9ac27c52333efba49a12",
+      "bytes": 1275
+    },
+    {
+      "path": "metrics/table_s1_ssdd_validation_comparators.csv",
+      "sha256": "110dd4df683880326449d2a10ee503662cabdc0df355cde9c5eb7771ae013669",
+      "bytes": 463
+    },
+    {
+      "path": "metrics/validation_records_from_local_reports.csv",
+      "sha256": "dd97af70042f44c650eeb309b3549d4df9e72c7c557b7455f4ea5a057d0dd517",
+      "bytes": 10187
+    },
+    {
+      "path": "near_duplicate_audit.py",
+      "sha256": "3f6388a6079c8fda2572be5293e99a510f4c6fded8a7c719a5ccace0cfa119e6",
+      "bytes": 2152
+    },
+    {
+      "path": "predict_s2shipnet_large_scene_v2.py",
+      "sha256": "67c1d82c4b1f247a3f34cb4677056d7b0e3a5843761e02999809665f185ee244",
+      "bytes": 18385
+    },
+    {
+      "path": "prepare_background_detail_review.py",
+      "sha256": "5f227c68205269475155c112dbf50a65da8b74c8645046503c8b8ddf12754a68",
+      "bytes": 2296
+    },
+    {
+      "path": "prepare_s2shipnet_stage1_pool.py",
+      "sha256": "4ea2971c66cd39a921ed3f09f3e1ea00bcdb5b24f925a096b84ba3b3481f181b",
+      "bytes": 6635
+    },
+    {
+      "path": "prepare_s2shipnet_stage1_pool_trainonly_v2.py",
+      "sha256": "403ad66d8457b479d2ca464c248cb79031d8248d1b06aad7418f1f3a653d5090",
+      "bytes": 10890
+    },
+    {
+      "path": "prepare_ssdd_table_s1_v1.py",
+      "sha256": "d509d602440a0adbfb9d4e49efd6a2ed5d7bb7f6f2d8c10bcb295232461f8340",
+      "bytes": 10961
+    },
+    {
+      "path": "recover_s2shipnet_e3_pilot_v1.py",
+      "sha256": "fca96682e4cf1c19776247680e09f7b40b0b78fb09438f6da4e72966f809d37b",
+      "bytes": 9945
+    },
+    {
+      "path": "recover_s2shipnet_table2_v2.py",
+      "sha256": "205b850a52ab327ce3ffc96c3c4b01fbb6bdaeacf1e5c9fc0a28d72eb05e8cf3",
+      "bytes": 15157
+    },
+    {
+      "path": "release_review.json",
+      "sha256": "e7eaecbf170285bd918f7ab61a3f4275576393bb0de136852071ef91add80629",
+      "bytes": 716
+    },
+    {
+      "path": "requirements-lock.txt",
+      "sha256": "8bd95f93b892c86695de1e852c5ce20be648a3568154a53eb225149fa5a36fde",
+      "bytes": 1094
+    },
+    {
+      "path": "resolve_parent_images.py",
+      "sha256": "03b7bc8d1a5fb301dfcc66f5587e9ca96f71390371b9cd270ff89aae40148ab7",
+      "bytes": 3272
+    },
+    {
+      "path": "review_background_decisions.py",
+      "sha256": "b47f5e8319a85464bf795da72c86761532de375a8f47dea59e108c7949364448",
+      "bytes": 2478
+    },
+    {
+      "path": "run_s2shipnet_e3_sgplg_v1.py",
+      "sha256": "a701b6f01f18ca7d6f696e1966572b8fa5f72ab86e3172ba1c3de6fe125b5b58",
+      "bytes": 20045
+    },
+    {
+      "path": "run_s2shipnet_e3_sgplg_v2.py",
+      "sha256": "f2cd2600bd07476514ddfcc630a62c1bd570d1d9b5229f85af76aacd1448624a",
+      "bytes": 21265
+    },
+    {
+      "path": "run_s2shipnet_e3_training_v1.py",
+      "sha256": "d7ef7bc884b7162c2c3615c72b8e6abd77d542f6d97e5886bdef5c635dc6460e",
+      "bytes": 23122
+    },
+    {
+      "path": "run_s2shipnet_msfa_reimpl_v1.py",
+      "sha256": "f2df0704e0d47c7473950696aaf6ba9e0d3b3222246fc0ea0c387360b6dd37a6",
+      "bytes": 16442
+    },
+    {
+      "path": "run_s2shipnet_msfa_reimpl_v2.py",
+      "sha256": "9b4c2ac4765da70dad676fdf82cc2518d0d69bfdc21477893575733294c2ae5a",
+      "bytes": 18154
+    },
+    {
+      "path": "run_s2shipnet_sar_nano_reimpl_v1.py",
+      "sha256": "a2c26ffec9703743ed3db68a85c01b3898ea83c7a1afb729cdf90d66d0d235a2",
+      "bytes": 15003
+    },
+    {
+      "path": "run_s2shipnet_ssdd_comparison_v1.py",
+      "sha256": "df52d778742635d705167d5216eea9183aba966cefa5dcb1d39e84e6cfd29f93",
+      "bytes": 19181
+    },
+    {
+      "path": "run_s2shipnet_ssdd_proposed_v1.py",
+      "sha256": "bdef4df807265eb860de457ae49e311dbb45dd57c53abf606be0b2200621983d",
+      "bytes": 26756
+    },
+    {
+      "path": "run_s2shipnet_table2_v1.py",
+      "sha256": "1a8df0bae259e6afb9a09780c01bb1fc52a97af9e6ce5cd8aad72b00b10a9410",
+      "bytes": 27430
+    },
+    {
+      "path": "run_s2shipnet_table5_v1.py",
+      "sha256": "f0deca53e5af7f3e3b8904c18a83ed0254ca48720a82dca463c9cd63fa07a993",
+      "bytes": 34793
+    },
+    {
+      "path": "run_s2shipnet_table6_v1.py",
+      "sha256": "29501b00136f7bc26f96a262bacad9170284ea46a48755a449c2abacecff284f",
+      "bytes": 25537
+    },
+    {
+      "path": "run_s2shipnet_table7_v1.py",
+      "sha256": "259e1eb76c1d563dd83470561d1318a73ab85c07ae3d5779f4ebfc7db9c5237b",
+      "bytes": 18301
+    },
+    {
+      "path": "s2shipnet_encoder_comparison_v1/README.md",
+      "sha256": "2e67497ce4ffaec03752c5436263345a77465396323cdc04bacebb72ba635a58",
+      "bytes": 2983
+    },
+    {
+      "path": "s2shipnet_encoder_comparison_v1/__init__.py",
+      "sha256": "9ad728ebfe80e499be94e7cb5e208c9bb0e45a812235efb0064652df6fe992e8",
+      "bytes": 68
+    },
+    {
+      "path": "s2shipnet_encoder_comparison_v1/models.py",
+      "sha256": "28f50b956ddaf0a1226a67c4a8f57845347f4656b73298917b6b9c434db882f1",
+      "bytes": 4909
+    },
+    {
+      "path": "s2shipnet_encoder_comparison_v1/run.py",
+      "sha256": "64a18104b1b0c9c8ab1bf793ae6af9f2fa38813d8077f226a3c4c626e34673c8",
+      "bytes": 14587
+    },
+    {
+      "path": "s2shipnet_encoder_comparison_v1/trainer.py",
+      "sha256": "bd26a5328b72208eaff27c321ab20c4171c5321f0a34178817d82e479d188263",
+      "bytes": 1158
+    },
+    {
+      "path": "s2shipnet_stage1_architecture/README.md",
+      "sha256": "e80f8572177232abe1f330b7dce1bed26b225d307eb7e605c9215017b0f4a807",
+      "bytes": 1201
+    },
+    {
+      "path": "s2shipnet_stage1_architecture/models/s2shipnet_stage1.py",
+      "sha256": "67d6181c2594450dd73c91c9bf08fbea9dedebd1b67ddee7a99f6074de2cd9c9",
+      "bytes": 10774
+    },
+    {
+      "path": "s2shipnet_stage1_architecture_v2/README.md",
+      "sha256": "97c01b78c613a567de9a954411b7ee0d0798beb3f66129a9ca8e84bf64c30e93",
+      "bytes": 6934
+    },
+    {
+      "path": "s2shipnet_stage1_architecture_v2/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage1_architecture_v2/configs/stage1.json",
+      "sha256": "542b4dbce28b4a1c976f13986926256a108b1e54e05b8b99aee9afbaaa35d929",
+      "bytes": 495
+    },
+    {
+      "path": "s2shipnet_stage1_architecture_v2/models/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage1_architecture_v2/models/s2shipnet_stage1.py",
+      "sha256": "5b2bc73938e12e08152e77907d1f59070d1250218e8c5d94dfccdce62f77daf2",
+      "bytes": 8511
+    },
+    {
+      "path": "s2shipnet_stage1_architecture_v2/scripts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage1_architecture_v2/scripts/common.py",
+      "sha256": "bb9dab392ac297f9197535ebb200e7cffbe979ae9425acbccc7112d20a0fada7",
+      "bytes": 2484
+    },
+    {
+      "path": "s2shipnet_stage1_architecture_v2/scripts/data.py",
+      "sha256": "d94420fbd23bf008be156985428f77f175174692374e47009e363c3deed59d33",
+      "bytes": 6690
+    },
+    {
+      "path": "s2shipnet_stage1_architecture_v2/scripts/train_stage1.py",
+      "sha256": "cfb363a1c80566165b186fc43f733dcc641a00dd34901fd078233d7c87dd5d59",
+      "bytes": 9419
+    },
+    {
+      "path": "s2shipnet_stage1_architecture_v2/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage1_architecture_v2/tests/test_data_contract.py",
+      "sha256": "5e1c57ae26034567fb55318db3a33f190838b55b1f2ea42895910fd2c04c04d8",
+      "bytes": 3492
+    },
+    {
+      "path": "s2shipnet_stage1_architecture_v2/tests/verify_architecture.py",
+      "sha256": "3d1d50038ffb1e27f43ba19ccfe49d6c44b86c2d89f6b29342d5d6ca6af40096",
+      "bytes": 6295
+    },
+    {
+      "path": "s2shipnet_stage2_e1_v1/README.md",
+      "sha256": "0ba0c9a1bc8c903cb0b498d2f4914c2b20b31c19019ce63e1ba75d72c28a459a",
+      "bytes": 4881
+    },
+    {
+      "path": "s2shipnet_stage2_e1_v1/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage2_e1_v1/configs/pilot.json",
+      "sha256": "36cb13295be7f76b49bcb5993ef760f4700cf5b1304d5694b794be1be006d5d7",
+      "bytes": 355
+    },
+    {
+      "path": "s2shipnet_stage2_e1_v1/models/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage2_e1_v1/models/e1.py",
+      "sha256": "92428614b04d280eb1358833e7e86e080d8bac1051a1c98f4ed99ad279df1c1e",
+      "bytes": 6326
+    },
+    {
+      "path": "s2shipnet_stage2_e1_v1/scripts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage2_e1_v1/scripts/common.py",
+      "sha256": "403adbedac713f5120ee235c32ace997f45cfe9be32bfd410ca93af7ae08ebb9",
+      "bytes": 4159
+    },
+    {
+      "path": "s2shipnet_stage2_e1_v1/scripts/run_e1.py",
+      "sha256": "d568db32a81d4336cb9e387951c4d39242505fa25fd6abf9f96130de1852f6cb",
+      "bytes": 12285
+    },
+    {
+      "path": "s2shipnet_stage2_e1_v1/scripts/trainer.py",
+      "sha256": "2f5b21d26b9f528319e1e1c97d8700a5e1f9522492a2222b4e1602f68ad53001",
+      "bytes": 794
+    },
+    {
+      "path": "s2shipnet_stage2_e1_v1/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage2_e1_v1/tests/test_portable.py",
+      "sha256": "4652d87699e1e7c54f4ad3b866c6e630ea416d9491cbc54b48a7778bbb401da4",
+      "bytes": 918
+    },
+    {
+      "path": "s2shipnet_stage2_e2_v1/README.md",
+      "sha256": "a01597cd82e17ff98fb0f507fb03e831ee324795c159c73706db33f731b84dfe",
+      "bytes": 1446
+    },
+    {
+      "path": "s2shipnet_stage2_e2_v1/__init__.py",
+      "sha256": "857971e48a6e8e14b4bb184b7d2377876f3faab59286d917efb8243b25194e23",
+      "bytes": 24
+    },
+    {
+      "path": "s2shipnet_stage2_e2_v1/models/__init__.py",
+      "sha256": "e95f0387207400438dd7929edd43d59e2833e5631048ea4fd26432999b95d63a",
+      "bytes": 76
+    },
+    {
+      "path": "s2shipnet_stage2_e2_v1/models/e2.py",
+      "sha256": "e5c63c91047f143251b5c80ec7b5c9550715f0a3c9525568469d9d60c8eaa853",
+      "bytes": 4142
+    },
+    {
+      "path": "s2shipnet_stage2_e2_v1/scripts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage2_e2_v1/scripts/run_e2.py",
+      "sha256": "b9d49fe7d0c09f0bafac891dd02df68ed38093dddd18a5dd632b5938d28134b6",
+      "bytes": 14423
+    },
+    {
+      "path": "s2shipnet_stage2_e2_v1/scripts/trainer.py",
+      "sha256": "e1aa05277118ce44c3413b155b575bf055e74a987b5b66c84bcf7ae6caaf102e",
+      "bytes": 1427
+    },
+    {
+      "path": "s2shipnet_stage2_e2_v1/scripts/verify_e2.py",
+      "sha256": "4712345c13c1e2b0d23ca63e301ae178fe986892fff34cab809f442c4e4f2aa4",
+      "bytes": 7795
+    },
+    {
+      "path": "s2shipnet_stage2_e2_v1/scripts/verify_e2_v2.py",
+      "sha256": "ac214ab3484e6ff3793ef90d97c222b56ce7326d7113cd6c2d81ec70b9a433b2",
+      "bytes": 8900
+    },
+    {
+      "path": "s2shipnet_stage2_v1/README.md",
+      "sha256": "704ea328244ade53380ede6abd98d754182203b1b00daa52ca5439b25bc10c1b",
+      "bytes": 2983
+    },
+    {
+      "path": "s2shipnet_stage2_v1/__init__.py",
+      "sha256": "9c98be7f72977181c3ce96ff602380fd191efeedbddbd8910f28f5813dac234b",
+      "bytes": 60
+    },
+    {
+      "path": "s2shipnet_stage2_v1/models/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage2_v1/models/encoder.py",
+      "sha256": "f37127092ae98634f50baba05f73512cfabebe632c2caa3081c27734f8df221f",
+      "bytes": 2800
+    },
+    {
+      "path": "s2shipnet_stage2_v1/scripts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage2_v1/scripts/provenance.py",
+      "sha256": "26154716bd48b1fcbc3b016cc93410bbe28d220da3f31245d738dd4b0fa2603b",
+      "bytes": 4186
+    },
+    {
+      "path": "s2shipnet_stage2_v1/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage2_v1/tests/test_provenance.py",
+      "sha256": "15db7f9f14be4421a594eca698fd0de80fe071a75b02119aea9a90f53a2bb8d9",
+      "bytes": 1454
+    },
+    {
+      "path": "s2shipnet_stage2_v1/tests/verify_transfer.py",
+      "sha256": "7a98af2fbb6585e6a84e7927fbf619b2b2df31284c5ad3eecffd14e45c3517f5",
+      "bytes": 8371
+    },
+    {
+      "path": "s2shipnet_stage2_v2/README.md",
+      "sha256": "ba0276a692c08d933b549b643b70c342ccfdd4f1fbc617fb4355b4e2cbf2d8d3",
+      "bytes": 5474
+    },
+    {
+      "path": "s2shipnet_stage2_v2/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage2_v2/configs/sgplg_pilot.json",
+      "sha256": "4521e058082b7c5ad5d6f31a3a8aee67a3015358b1838c63fcbacd7faa5541ba",
+      "bytes": 1453
+    },
+    {
+      "path": "s2shipnet_stage2_v2/models/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage2_v2/models/sgplg.py",
+      "sha256": "9e2e59e782ff1df75ff0c57b7ede93f049db874c8812af11be81e352c7e37976",
+      "bytes": 3870
+    },
+    {
+      "path": "s2shipnet_stage2_v2/scripts/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage2_v2/scripts/metrics.py",
+      "sha256": "0a0eadc08466d91b0b8450a02fee782d7ae4629ec9f4d004876138c5991addf3",
+      "bytes": 1386
+    },
+    {
+      "path": "s2shipnet_stage2_v2/scripts/run_sgplg_pilot.py",
+      "sha256": "2a8a2632390854b4ca4e936ec7d389bbe7608e867649315b3c0521a5da17a854",
+      "bytes": 15155
+    },
+    {
+      "path": "s2shipnet_stage2_v2/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "s2shipnet_stage2_v2/tests/test_pilot.py",
+      "sha256": "3ab4a7930ff1ea63a58622ebc292a9c52162aa3ddc0efd385f9345b18cdcc361",
+      "bytes": 2754
+    },
+    {
+      "path": "source/baselines/yolo12n_full_20261225T171119290442245Z.py",
+      "sha256": "0e5f5b37211e012c89338de360f235ac1ca962d98bf2c27e5bf3fb233787de96",
+      "bytes": 2414
+    },
+    {
+      "path": "source/baselines/yolo12n_pilot_20261225T170621Z.py",
+      "sha256": "258afd6bcf23f113c4d913bb061307bee3f667df4acc96a4c3a5be91e7e8dc0f",
+      "bytes": 2302
+    },
+    {
+      "path": "source/baselines/yolo12n_pilot_20261225T170625Z.py",
+      "sha256": "258afd6bcf23f113c4d913bb061307bee3f667df4acc96a4c3a5be91e7e8dc0f",
+      "bytes": 2302
+    },
+    {
+      "path": "source/e1_training/train_e1_full_20261225T234310042412097Z.py",
+      "sha256": "4ccf0d1b3534e0673e74b2576b8ab287c0b79526854973597e64d5820da2d94e",
+      "bytes": 12503
+    },
+    {
+      "path": "source_manifest.json",
+      "sha256": "c99715746fc62b0e1d3fa37db5b3558de9dd7730bd2f837da6d00ee6aeda6dcc",
+      "bytes": 22866
+    },
+    {
+      "path": "tools/check_release_files.py",
+      "sha256": "70f45bb393ce25c512ab360ff4128e34dc856c2ac77b8c833ca7d8ef74ab12a6",
+      "bytes": 7994
+    },
+    {
+      "path": "tools/verify_release_evidence.py",
+      "sha256": "cf1da98d34e25a1bd5d43ed856e850964c1c14fe7738d3b886c3b78e18c50347",
+      "bytes": 9669
+    },
+    {
+      "path": "trace_template_lineage.py",
+      "sha256": "fac1c892bbd2412e2ade573542c384a44981507b89ade3505065ae50e601ca86",
+      "bytes": 1823
+    },
+    {
+      "path": "validate_visual_review.py",
+      "sha256": "5dddd40b9ebe1dee6af734f981566fb4feec117f9d6279c4839800f5725a37a9",
+      "bytes": 1542
+    },
+    {
+      "path": "verify_background_approval_history.py",
+      "sha256": "de03cac211d147e50c5a55b3193b849a690a74851b16195a444a488d6aa653ab",
+      "bytes": 902
+    },
+    {
+      "path": "verify_original_five_labels.py",
+      "sha256": "29c063ccd68a31ad45cb4083b2b2016dc917141ab2d5c11205701ce9d619e225",
+      "bytes": 1566
+    },
+    {
+      "path": "verify_parent_sha256.py",
+      "sha256": "234b5c2660ce4098c8658bead058ea23f8e6cad949f79c10f1ae4e4ed622ed82",
+      "bytes": 3285
+    },
+    {
+      "path": "verify_template_hashes.py",
+      "sha256": "d6178b6d3b032e50fab8712680b07f04e9e93a08945d1cbce9a1f55af3a1ce53",
+      "bytes": 1577
+    },
+    {
+      "path": "verify_template_parent_lineage_v2.py",
+      "sha256": "6af8bdc0823f08472dbaa3c6097bad79d11e4923cba6245a920a14a7de9ec315",
+      "bytes": 1547
+    },
+    {
+      "path": "visual_correspondence_audit.py",
+      "sha256": "9c2092f169d5c5f55274043c5e484d3710e6f23bab1ff0c05dac9b13276b85d4",
+      "bytes": 6360
+    }
+  ]
+}
