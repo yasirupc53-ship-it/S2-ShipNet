@@ -1,0 +1,17 @@
+{
+  "status": "REVIEW_REQUIRED_NOT_UPLOADED",
+  "code_files": 142,
+  "validation_records": 30,
+  "aggregate_tables": 15,
+  "blocked_files": [],
+  "review_notes": [],
+  "source_tree_unchanged": true,
+  "uploaded": false,
+  "manual_review_required": [
+    "Confirm all original scripts and dependencies are present, including historical package configs.",
+    "Review source contents for restricted material and private paths; automated credential screening is not exhaustive.",
+    "Check all console-transcribed aggregate rows against original local reports.",
+    "Confirm paper citation, third-party licenses and release permissions.",
+    "Do not add restricted data, checkpoints or image-derived outputs."
+  ]
+}

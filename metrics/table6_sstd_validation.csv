@@ -1,0 +1,3 @@
+method_id,selected_epoch,precision_pct,recall_pct,f1_pct,map50_pct,map50_95_pct
+real_only,31,93.23,88.72,90.92,93.05,44.75
+real_plus_synthetic,92,93.28,89.38,91.29,93.41,45.59

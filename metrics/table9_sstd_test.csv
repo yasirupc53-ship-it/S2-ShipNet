@@ -1,0 +1,5 @@
+method,small_map50_pct,medium_map50_pct,large_map50_pct
+faster_rcnn,74.80,86.01,100.00
+yolov11n,80.96,88.73,100.00
+rtdetr_l,76.72,88.85,100.00
+s2shipnet,84.46,91.79,100.00

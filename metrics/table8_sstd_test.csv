@@ -1,0 +1,5 @@
+method,offshore_map50_pct,harbor_map50_pct,dense_clutter_map50_pct
+faster_rcnn,84.26,67.33,74.51
+yolov11n,86.96,81.07,79.30
+rtdetr_l,83.53,77.03,77.06
+s2shipnet,87.77,91.27,81.59

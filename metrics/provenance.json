@@ -1,0 +1,103 @@
+[
+  {
+    "table": "table2_sstd_test",
+    "source": "results/independent_test_table2_v1/20261227T094629416543Z_2573dfeb/summary_20261227T094755135010Z_fbb530d1.csv",
+    "status": "MATCHED_LOCAL_SUMMARY_CSV",
+    "source_sha256": "9858ab61d6fb18d3fc8cb4342f9e8ba2f89a70f63f39404241cc932ea597df01",
+    "rows": 10
+  },
+  {
+    "table": "table3_sstd_test",
+    "source": "results/independent_test_tables3_4_v1/20261226T151818025758Z_aecac5ea/summary_20261226T152234229750Z_65c76c1d.csv",
+    "status": "MATCHED_LOCAL_SUMMARY_CSV",
+    "source_sha256": "75c5db382206a7dd208d5552668817e84472ef60981769c17f39b7b6d1c20a9a",
+    "rows": 4
+  },
+  {
+    "table": "table4_sstd_test",
+    "source": "results/independent_test_tables3_4_v1/20261226T151818025758Z_aecac5ea/summary_20261226T152234229750Z_65c76c1d.csv",
+    "status": "MATCHED_LOCAL_SUMMARY_CSV",
+    "source_sha256": "75c5db382206a7dd208d5552668817e84472ef60981769c17f39b7b6d1c20a9a",
+    "rows": 5
+  },
+  {
+    "table": "table5_sstd_test",
+    "source": "results/independent_test_table5_v1/20261227T234439647680Z_059e879b/summary_20261227T234611913445Z_5eb2ad99.csv",
+    "status": "MATCHED_LOCAL_SUMMARY_CSV",
+    "source_sha256": "638b0a7df76a7adf0f777c6ae92ddd993b197aa39ac7d43b802fce1ded4a1e5c",
+    "rows": 6
+  },
+  {
+    "table": "table6_sstd_test",
+    "source": "results/table6_synthetic_ablation_v1/20261226T153832803270Z_94df9bd3/test_evaluation/20261226T213146542241Z_865b7bac/summary_20261226T213209006336Z_cf9e4a46.csv",
+    "status": "MATCHED_LOCAL_SUMMARY_CSV",
+    "source_sha256": "638c3cec79226082e8b88e07eeb53b730302821eae74f25ec87cb354891bed78",
+    "rows": 2
+  },
+  {
+    "table": "table_s1_ssdd_test",
+    "source": "results/independent_test_ssdd_table_s1_v1/20261227T182611544451Z_5fa0e772/summary_20261227T182819172430Z_f853bc1e.csv",
+    "status": "MATCHED_LOCAL_SUMMARY_CSV",
+    "source_sha256": "bbb2a9747b26694a744a5276c6e37be082103b288c1d497cdeff522590774d27",
+    "rows": 10
+  },
+  {
+    "table": "table7_training_pool_diagnostic",
+    "source": "results/table7_pseudo_comparison_v1/full/20261226T214738645561Z_59a98eff",
+    "status": "TRANSCRIBED_FROM_COMPLETED_CONSOLE_LOG",
+    "source_exists_locally": true,
+    "rows": 4
+  },
+  {
+    "table": "table8_sstd_test",
+    "source": "results/analysis_tables8_9_v1/20261227T102938899763Z_54282c2d",
+    "status": "TRANSCRIBED_FROM_COMPLETED_CONSOLE_LOG",
+    "source_exists_locally": true,
+    "rows": 4
+  },
+  {
+    "table": "table9_sstd_test",
+    "source": "results/analysis_tables8_9_v1/20261227T095627728280Z_87de2ce2",
+    "status": "TRANSCRIBED_FROM_COMPLETED_CONSOLE_LOG",
+    "source_exists_locally": true,
+    "rows": 4
+  },
+  {
+    "table": "table10_cross_dataset_test",
+    "source": "results/table10_cross_dataset_v1/20261227T183603268571Z_c4653b16/summary_20261227T184105993484Z_1b2de73c.csv",
+    "status": "TRANSCRIBED_FROM_COMPLETED_CONSOLE_LOG",
+    "source_exists_locally": true,
+    "rows": 2
+  },
+  {
+    "table": "table11_complexity_fp32_batch1",
+    "source": "results/table11_complexity_v1/20261227T103439409763Z_c3354ec8",
+    "status": "TRANSCRIBED_FROM_COMPLETED_CONSOLE_LOG",
+    "source_exists_locally": true,
+    "rows": 5
+  },
+  {
+    "table": "table2_sstd_validation_reported_subset",
+    "source": "Table 2 recovery/stable retry/MSFA completion logs; subset only",
+    "status": "TRANSCRIBED_FROM_COMPLETED_CONSOLE_LOG",
+    "rows": 7
+  },
+  {
+    "table": "table5_sstd_validation",
+    "source": "results/table5_ssl_v1/20261227T184901624023Z_d36b76e2",
+    "status": "TRANSCRIBED_FROM_COMPLETED_CONSOLE_LOG",
+    "rows": 6
+  },
+  {
+    "table": "table6_sstd_validation",
+    "source": "results/table6_synthetic_ablation_v1/20261226T153832803270Z_94df9bd3",
+    "status": "TRANSCRIBED_FROM_COMPLETED_CONSOLE_LOG",
+    "rows": 2
+  },
+  {
+    "table": "table_s1_ssdd_validation_comparators",
+    "source": "results/ssdd_table_s1_v1/20261227_185546_330476/comparison_v1/campaigns/20261227T110341688171Z_6ebed804",
+    "status": "TRANSCRIBED_FROM_COMPLETED_CONSOLE_LOG",
+    "rows": 9
+  }
+]

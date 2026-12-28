@@ -1,0 +1,3 @@
+method_id,selected_epoch,precision_pct,recall_pct,f1_pct,map50_pct,map50_95_pct,checkpoint_sha256
+real_only,31,78.0637,80.5957,79.3095,81.6164,33.3124,2c22868757f7e6a937a671aca0d580db99a5dbacfb43e801c1e87f0e02f640d6
+real_plus_synthetic,92,81.3767,75.8642,78.5238,80.7217,32.7496,4022fc4cad4dcb851f8f8435c61658f36f63aa67c0d1fd002c3470211408d72d

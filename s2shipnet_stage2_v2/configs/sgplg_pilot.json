@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "real_calibration": 64,
+  "real_diagnostic": 32,
+  "synthetic_diagnostic": 32,
+  "image_size": 1024,
+  "profiles": [
+    {"name":"feature_only_t55", "feature_weight":1.0, "threshold":0.55, "opening":3, "closing":5},
+    {"name":"feature_only_t70", "feature_weight":1.0, "threshold":0.70, "opening":3, "closing":5},
+    {"name":"intensity_control_t45", "feature_weight":0.0, "threshold":0.45, "opening":3, "closing":5},
+    {"name":"intensity_control_t60", "feature_weight":0.0, "threshold":0.60, "opening":3, "closing":5},
+    {"name":"fusion25_t45", "feature_weight":0.25, "threshold":0.45, "opening":3, "closing":5},
+    {"name":"fusion25_t55", "feature_weight":0.25, "threshold":0.55, "opening":3, "closing":5},
+    {"name":"fusion25_t65", "feature_weight":0.25, "threshold":0.65, "opening":3, "closing":5},
+    {"name":"fusion50_t45", "feature_weight":0.5, "threshold":0.45, "opening":3, "closing":5},
+    {"name":"fusion50_t55", "feature_weight":0.5, "threshold":0.55, "opening":3, "closing":5},
+    {"name":"fusion50_t65", "feature_weight":0.5, "threshold":0.65, "opening":3, "closing":5},
+    {"name":"fusion25_small_t55", "feature_weight":0.25, "threshold":0.55, "opening":1, "closing":3},
+    {"name":"fusion50_small_t55", "feature_weight":0.5, "threshold":0.55, "opening":1, "closing":3}
+  ],
+  "min_area": 9,
+  "min_side": 3,
+  "max_box_fraction": 0.20,
+  "nms_iou": 0.50,
+  "max_candidates": 300,
+  "evaluation_iou":0.50
+}

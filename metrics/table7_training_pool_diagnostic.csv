@@ -1,0 +1,5 @@
+method,images,predictions,tp,fp,fn,precision_pct,recall_pct,f1_pct
+intensity_threshold,192,2187,1903,284,172,87.01,91.71,89.30
+gradcam,192,1226,1110,116,965,90.54,53.49,67.25
+sgplg,192,2195,1911,284,164,87.06,92.10,89.51
+teacher_confidence_only,192,2201,1917,284,158,87.10,92.39,89.66

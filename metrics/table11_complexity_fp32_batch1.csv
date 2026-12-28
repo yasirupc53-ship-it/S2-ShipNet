@@ -1,0 +1,6 @@
+method,parameters_m,counted_gflops,fps
+faster_rcnn,41.30,421.56,26.56
+yolov11n,2.60,16.73,144.41
+rtdetr_l,32.81,262.45,37.53
+sar_nano,4.01,21.21,83.46
+s2shipnet,4.92,33.94,73.39
