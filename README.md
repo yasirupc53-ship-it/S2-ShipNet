@@ -164,6 +164,205 @@ Figure 7 was completed using the corrected Grad-CAM recovery workflow; it is qua
 
 These are selected held-out results, not a claim of superiority on every metric. See the full [SSTD comparison](metrics/table2_sstd_test.csv) and [SSDD comparison](metrics/table_s1_ssdd_test.csv). Results from Table 5 use a separately trained real-only SSL comparison; they must not be mixed with the Table 2 baseline.
 
+### Complete experimental results (Tables 2–11 and S1)
+
+All values below are rendered from the existing aggregate CSVs, rounded to two decimals for readability. **Bold numeric values** identify the best displayed value in each comparable metric (including ties); bold method names identify the proposed approach. No numerical result or checkpoint was changed. Training budgets and evaluation populations differ across campaigns; comparisons are meaningful within their stated protocols.
+
+#### Table 2 — SSTD held-out detector comparison
+
+| Method | Precision (%) | Recall (%) | F1 (%) | mAP50 (%) | mAP50:95 (%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Faster R-CNN | 73.24 | 78.72 | 75.88 | 76.85 | 33.39 |
+| RetinaNet | 78.27 | 74.19 | 76.17 | 78.44 | 33.39 |
+| DETR | 72.30 | 69.70 | 70.98 | 66.86 | 21.99 |
+| YOLOv8n | 76.79 | **81.87** | 79.25 | 81.91 | 34.77 |
+| YOLO11n | 81.05 | 79.35 | 80.19 | 82.33 | 34.78 |
+| YOLOv12n | **82.78** | 81.70 | **82.24** | 84.68 | 33.86 |
+| RT-DETR-L | 77.50 | 78.30 | 77.90 | 79.25 | 34.92 |
+| MSFA-YOLO (reimplementation) | 82.14 | 79.07 | 80.58 | 82.72 | 35.18 |
+| SAR-NanoShipNet (reimplementation) | 70.28 | 64.81 | 67.44 | 68.55 | 26.25 |
+| **S²-ShipNet (ours)** | 82.44 | 81.14 | 81.79 | **85.50** | **36.24** |
+
+S²-ShipNet reaches the highest mAP50 and mAP50:95 in this comparison. Precision, recall and F1 are not uniformly higher than the alternatives. E0/E3 used 300-epoch budgets; the other models had up to 100 epochs. MSFA-YOLO and SAR-NanoShipNet are paper-based reimplementations.
+
+[Source CSV](metrics/table2_sstd_test.csv)
+
+
+#### Table 3 — Component ablation (SSTD test)
+
+| Variant | Precision (%) | Recall (%) | F1 (%) | mAP50 (%) | mAP50:95 (%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| E0 — YOLOv12n baseline | 82.78 | **81.70** | **82.24** | 84.68 | 33.86 |
+| E1 — SAME fusion | 81.46 | 74.89 | 78.04 | 81.56 | 34.90 |
+| E2 — SAME + SSA | **82.88** | 78.64 | 80.70 | 83.86 | 34.08 |
+| **E3 — S²-ShipNet** | 82.44 | 81.14 | 81.79 | **85.50** | **36.24** |
+
+E0–E3 are the original ablation checkpoints. Adding modules does not improve every metric monotonically.
+
+[Source CSV](metrics/table3_sstd_test.csv)
+
+
+<details>
+<summary><strong>Table 4 — Encoder comparison (SSTD test)</strong></summary>
+
+| Encoder | Precision (%) | Recall (%) | F1 (%) | mAP50 (%) | mAP50:95 (%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CNN | 82.71 | 76.56 | 79.52 | 82.69 | 34.08 |
+| ResNet-50 | 77.97 | 75.89 | 76.92 | 80.16 | 33.93 |
+| Swin-T | **84.66** | 77.47 | 80.90 | **84.67** | 34.01 |
+| SAME (random initialization) | 83.90 | 78.72 | 81.23 | 84.65 | **34.10** |
+| SAME + SSL pretraining | 84.10 | **78.89** | **81.42** | 84.42 | 33.74 |
+
+Common gated E1 detector; SSA and SGPLG disabled. The SAME + SSL row uses training-only real and synthetic pretraining; the other encoders are randomly initialized with real-only downstream training.
+
+[Source CSV](metrics/table4_sstd_test.csv)
+
+</details>
+
+
+<details>
+<summary><strong>Table 5 — Self-supervised objectives (SSTD test)</strong></summary>
+
+| Method | Precision (%) | Recall (%) | F1 (%) | mAP50 (%) | mAP50:95 (%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| YOLOv12n (no SAR SSL) | 77.76 | 73.70 | 75.68 | 80.01 | 34.43 |
+| SAME (no SAR SSL) | 79.16 | 77.28 | 78.21 | 81.97 | 33.94 |
+| MAE-style | 77.84 | 79.40 | 78.62 | 81.83 | 33.83 |
+| SimMIM-style | 79.57 | 76.68 | 78.10 | **83.55** | 34.30 |
+| SimCLR-style | **80.40** | 74.02 | 77.08 | 80.66 | 33.55 |
+| **Scattering-guided SSL (ours)** | 79.59 | **81.30** | **80.43** | 83.00 | **34.62** |
+
+Separate real-only 100-epoch SSL campaign. MAE, SimMIM and SimCLR are adapted objectives using the common SAME encoder. This YOLOv12n reference is a separate COCO-initialized run with no SAR SSL.
+
+[Source CSV](metrics/table5_sstd_test.csv)
+
+</details>
+
+
+<details>
+<summary><strong>Table 6 — Synthetic detector-training augmentation (SSTD test)</strong></summary>
+
+| Training variant | Precision (%) | Recall (%) | F1 (%) | mAP50 (%) | mAP50:95 (%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Real-only detector training | 78.06 | **80.60** | **79.31** | **81.62** | **33.31** |
+| Real + synthetic detector training | **81.38** | 75.86 | 78.52 | 80.72 | 32.75 |
+
+Both variants share the locked encoder and original pseudo-label release. The two arms differ in direct inclusion of 928 synthetic detector-training images (866 vs. 1,794 training views). Validation mAP50 increases from 93.05% to 93.41%, but held-out test mAP50 decreases. This is not an ablation of synthetic pretraining.
+
+[Source CSV](metrics/table6_sstd_test.csv)
+
+</details>
+
+
+<details>
+<summary><strong>Table 7 — Pseudo-label quality (training-pool diagnostic)</strong></summary>
+
+| Method | Predictions | TP | FP | FN | Precision (%) | Recall (%) | F1 (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Intensity threshold | 2187 | 1903 | 284 | 172 | 87.01 | 91.71 | 89.30 |
+| Grad-CAM | 1226 | 1110 | 116 | 965 | **90.54** | 53.49 | 67.25 |
+| **SGPLG (ours)** | 2195 | 1911 | 284 | 164 | 87.06 | 92.10 | 89.51 |
+| Teacher confidence only | 2201 | 1917 | 284 | 158 | 87.10 | **92.39** | **89.66** |
+
+Evaluated on 192 training-parent diagnostic views, separate from the 64-view filter-calibration subset. One-to-one IoU 0.50 matching; these are not held-out test detection metrics.
+
+[Source CSV](metrics/table7_training_pool_diagnostic.csv)
+
+</details>
+
+
+<details>
+<summary><strong>Table 8 — Scene-wise AP50 (SSTD test)</strong></summary>
+
+| Method | Offshore (%) | Harbor (%) | Dense clutter (%) |
+| --- | ---: | ---: | ---: |
+| Faster R-CNN | 84.26 | 67.33 | 74.51 |
+| YOLO11n | 86.96 | 81.07 | 79.30 |
+| RT-DETR-L | 83.53 | 77.03 | 77.06 |
+| **S²-ShipNet (ours)** | **87.77** | **91.27** | **81.59** |
+
+92 offshore, 23 harbor and 32 dense-clutter images. COCO-style single-class AP50 with 101-point recall grid.
+
+[Source CSV](metrics/table8_sstd_test.csv)
+
+</details>
+
+
+<details>
+<summary><strong>Table 9 — Ship-size AP50 (SSTD test)</strong></summary>
+
+| Method | Small (%) | Medium (%) | Large (%) |
+| --- | ---: | ---: | ---: |
+| Faster R-CNN | 74.80 | 86.01 | **100.00** |
+| YOLO11n | 80.96 | 88.73 | **100.00** |
+| RT-DETR-L | 76.72 | 88.85 | **100.00** |
+| **S²-ShipNet (ours)** | **84.46** | **91.79** | **100.00** |
+
+Small: 1,008 instances; medium: 162; large: only 5. The 100% large-ship AP50 values should not be interpreted as robust population estimates.
+
+[Source CSV](metrics/table9_sstd_test.csv)
+
+</details>
+
+
+<details>
+<summary><strong>Table 10 — Cross-dataset generalization</strong></summary>
+
+| Training dataset | Testing dataset | Precision (%) | Recall (%) | F1 (%) | mAP50 (%) | mAP50:95 (%) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| SSTD | SSDD | 71.62 | 62.45 | 66.72 | 61.59 | 29.67 |
+| SSDD | SSTD | 73.78 | 48.34 | 58.41 | 52.92 | 21.53 |
+
+Direct source-to-target testing without fine-tuning or target adaptation. The results demonstrate domain shift, not superiority across different target datasets.
+
+[Source CSV](metrics/table10_cross_dataset_test.csv)
+
+</details>
+
+
+<details>
+<summary><strong>Table 11 — Model complexity and inference speed</strong></summary>
+
+| Method | Params (M) ↓ | Counted GFLOPs ↓ | FPS ↑ |
+| --- | ---: | ---: | ---: |
+| Faster R-CNN | 41.30 | 421.56 | 26.56 |
+| YOLO11n | **2.60** | **16.73** | **144.41** |
+| RT-DETR-L | 32.81 | 262.45 | 37.53 |
+| SAR-NanoShipNet (reimplementation) | 4.01 | 21.21 | 83.46 |
+| **S²-ShipNet (ours)** | 4.92 | 33.94 | 73.39 |
+
+Measured on the recorded RTX 5070 Ti workstation, batch 1, 1024 resolution, FP32. Lower parameters and counted GFLOPs and higher FPS are preferred; GFLOPs are profiler estimates excluding unsupported operators, and FPS excludes disk I/O and offline input preparation.
+
+[Source CSV](metrics/table11_complexity_fp32_batch1.csv)
+
+</details>
+
+
+<details>
+<summary><strong>Table S1 — SSDD held-out detector comparison</strong></summary>
+
+| Method | Precision (%) | Recall (%) | F1 (%) | mAP50 (%) | mAP50:95 (%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Faster R-CNN | 90.27 | 91.77 | 91.01 | 96.62 | 62.96 |
+| RetinaNet | 91.37 | 93.59 | 92.47 | 96.62 | 67.79 |
+| DETR | 85.14 | 83.52 | 84.32 | 89.65 | 47.95 |
+| YOLOv8n | **96.67** | 90.47 | 93.47 | 96.65 | 67.50 |
+| YOLO11n | 96.06 | 92.31 | 94.15 | **97.46** | 68.99 |
+| YOLOv12n | 91.37 | **94.69** | 93.00 | 96.93 | **69.91** |
+| RT-DETR-L | 93.72 | 90.14 | 91.89 | 93.97 | 66.27 |
+| MSFA-YOLO (reimplementation) | 96.47 | 92.67 | **94.54** | 97.42 | 66.97 |
+| SAR-NanoShipNet (reimplementation) | 77.51 | 79.85 | 78.66 | 73.53 | 41.53 |
+| **S²-ShipNet (ours)** | 92.85 | 90.44 | 91.63 | 96.21 | 65.08 |
+
+Separate SSDD training campaign (no synthetic SSDD images); the proposed model does not outperform all alternatives. Dataset and protocol details are documented in the reproducibility notes.
+
+[Source CSV](metrics/table_s1_ssdd_test.csv)
+
+</details>
+
+
+Validation-only records remain separate in [aggregate metrics](metrics/) and are not mixed into these held-out tables. See [experimental protocols](docs/REPRODUCIBILITY.md) and [metric provenance](metrics/provenance.json) for the original evidence and limitations.
+
 ## Citation and license
 
 See `CITATION.md` for the citation template. Publication metadata and licensing must be finalized by the authors before public release. Do not redistribute Ultralytics-dependent or external model source without confirming the applicable permissions and obligations. Keep the repository private until the authors have completed that review.
