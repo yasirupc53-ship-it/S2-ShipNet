@@ -2,7 +2,7 @@
 
 **Scattering-Guided Self-Supervised Learning for SAR Ship Detection from Large-Scale Unlabeled Data**
 
-Research implementation of scattering-aware self-supervised SAR ship detection. This repository is a reviewed research archive and release candidate, not a guarantee of a complete runnable fresh checkout. See [release review](docs/RELEASE_REVIEW.md) before changing repository visibility.
+Official implementation of S²-ShipNet for SAR ship detection using scattering-guided self-supervised learning.
 
 ## Overall framework
 
@@ -11,56 +11,6 @@ Research implementation of scattering-aware self-supervised SAR ship detection. 
 [Download the original framework PDF](docs/figures/F1.pdf).
 
 *Figure 1. Overall two-stage S²-ShipNet architecture (author-supplied framework illustration). The SAR example panels illustrate the workflow; they are not independent quantitative evaluation results. The labels “unlabeled” describe training images with annotations withheld during SSL, and “simulated” refers to synthetic SAR augmentation/injection rather than a calibrated physical simulation.*
-
-<details>
-<summary>Data-free schematic of the workflow</summary>
-
-
-```mermaid
-flowchart TB
-    subgraph S1["Stage 1 — Scattering-guided self-supervised pretraining"]
-      direction LR
-      A["Real and synthetic SAR<br/>training images"] --> B["SGTAM<br/>Intensity-guided Top-k masking"]
-      B --> C["Visible patch tokens<br/>and positional embeddings"]
-      C --> D["SAME<br/>Mamba encoder"]
-      D --> E["Masked-patch reconstruction"]
-      B -. "Original masked intensities" .-> F["Masked-patch MSE"]
-      E --> F
-    end
-    D --> W["Transfer pretrained SAME weights"]
-    subgraph S2["Stage 2 — Pseudo-label-guided detection refinement"]
-      direction TB
-      G["Manually annotated SAR<br/>training set"] --> H["E2 teacher<br/>YOLOv12n + SAME + SSA"]
-      G --> I["Photometric views<br/>from real training parents"]
-      H --> J["Teacher-assisted SGPLG"]
-      I --> J
-      J --> K["Confidence and<br/>region-support filtering"]
-      K --> L["Accepted pseudo-labels"]
-      G --> M["Combined manual and<br/>pseudo-supervised training set"]
-      L --> M
-      N["SAR input<br/>1024 × 1024"] --> O["YOLOv12n backbone"]
-      N --> P["Transferred SAME"]
-      O --> Q["Gated multi-scale fusion<br/>P3 / P4 / P5"]
-      P --> Q
-      Q --> R["Residual SSA<br/>P3 / P4 / P5"]
-      R --> T["Anchor-free head<br/>Class and box regression"]
-      M -. "Detector supervision" .-> T
-      T --> U["Decode and NMS"]
-      U --> V["Ship detections"]
-    end
-    W --> H
-    W --> P
-    classDef input fill:#e6f1fc,stroke:#7598bc,color:#1b3048
-    classDef encoder fill:#fff3d3,stroke:#b99856,color:#3d2d16
-    classDef transfer fill:#eee4f7,stroke:#a28abb,color:#37274d
-    classDef filter fill:#e5f1e4,stroke:#789a75,color:#244628
-    class A,G,I,N input
-    class B,C,D,E,F,H,O encoder
-    class W,J,P,Q transfer
-    class K,L,M,R,T,U,V filter
-```
-
-</details>
 
 The SGTAM saliency is a fixed intensity-based scattering proxy, not a calibrated physical backscatter estimate. Stage 1 learns features by predicting masked intensities; Stage 2 introduces teacher-assisted pseudo-labels and gated multi-scale SAME/SSA detector refinement.
 
