@@ -12,13 +12,9 @@ Official implementation of S²-ShipNet for SAR ship detection using scattering-g
 
 *Figure 1. Overall two-stage S²-ShipNet architecture (author-supplied framework illustration). The SAR example panels illustrate the workflow; they are not independent quantitative evaluation results. The labels “unlabeled” describe training images with annotations withheld during SSL, and “simulated” refers to synthetic SAR augmentation/injection rather than a calibrated physical simulation.*
 
-The SGTAM saliency is a fixed intensity-based scattering proxy, not a calibrated physical backscatter estimate. Stage 1 learns features by predicting masked intensities; Stage 2 introduces teacher-assisted pseudo-labels and gated multi-scale SAME/SSA detector refinement.
+S²-ShipNet consists of two stages: scattering-guided self-supervised pretraining using intensity-based saliency (a scattering proxy, not calibrated backscatter), followed by pseudo-label-guided detection refinement with SAME and SSA.
 
-See [reproducibility and experimental scope](docs/REPRODUCIBILITY.md) for the comparison protocols, limitations and local evidence audit.
-
-**V5 release scope:** documentation-only framework refresh of V4. The original experiment code, aggregate results and checkpoint references are unchanged. The subsequent 768-pixel custom-crop inference and alternative attribution experiments are local exploratory work, not part of the accepted-paper benchmark, and are not distributed here. No new prediction outputs are included.
-
-This release preserves the versioned experimental drivers and architecture modules, including historical recovery scripts. It separates held-out test measurements, validation measurements, and the training-pool pseudo-label diagnostic.
+The repository includes model implementations, experimental scripts and reported results. See [Reproducibility](docs/REPRODUCIBILITY.md) for experimental protocols, release scope and limitations.
 
 ## Environment
 
