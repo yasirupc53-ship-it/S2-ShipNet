@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "file_count": 173,
-  "description": "Reviewed archive files; manifest excludes itself",
+  "file_count": 174,
+  "description": "Reviewed archive files; manifest excludes itself; one author-approved framework image",
   "files": [
     {
       "path": ".gitattributes",
@@ -10,8 +10,8 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "40488cad40c42865e1227c2430288ccd79b62587b52f9340fe17a39a76369bda",
-      "bytes": 920
+      "sha256": "bc70c66bf38fa11c01b45a3111a5f3d66f276454a066e91a8b18b37547fdfb9f",
+      "bytes": 944
     },
     {
       "path": "CITATION.md",
@@ -25,8 +25,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "85b08112223e7f8133bb7bc77fd66826c61774f9ea8f496b7e80647391698d60",
-      "bytes": 14240
+      "sha256": "2b66003ad0f6f52058cfcac0190beb5aae5670e7f8897a3a2a00b60efd55c499",
+      "bytes": 14824
     },
     {
       "path": "analyze_s2shipnet_tables8_9_v1.py",
@@ -110,13 +110,18 @@
     },
     {
       "path": "docs/RELEASE_REVIEW.md",
-      "sha256": "d4a9caaf5d2f364da1f6ac23ab3c768a8cd3766e57b35f9e0826134504284efd",
-      "bytes": 5168
+      "sha256": "c7a23c21866712dd64dd442f1fcccc4789459f0c286c41fb95637e984184d050",
+      "bytes": 5742
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "sha256": "b7391d3ae84d61d46755d6b3e3f41bbf3cdd240b2415947612b791ecb7a1d101",
-      "bytes": 9397
+      "sha256": "5e91b9fd7719a5229144ba157e9269818963acbf824159bc9008fe36be7570fe",
+      "bytes": 9703
+    },
+    {
+      "path": "docs/figures/F-3.webp",
+      "sha256": "c3bc6ab1004ec2f7ebd1683f5f18f960fe821223fdb11863de472ea011a185fe",
+      "bytes": 235724
     },
     {
       "path": "evaluate_s2shipnet_ssdd_table_s1_v1.py",
@@ -820,8 +825,8 @@
     },
     {
       "path": "tools/check_release_files.py",
-      "sha256": "70f45bb393ce25c512ab360ff4128e34dc856c2ac77b8c833ca7d8ef74ab12a6",
-      "bytes": 7994
+      "sha256": "d96c1f8c7bbcbadad4e8e42bf2627dd2ed4b8f93aa128486c95bd6fa14dfca85",
+      "bytes": 8610
     },
     {
       "path": "tools/verify_release_evidence.py",

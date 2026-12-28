@@ -6,7 +6,13 @@ Research implementation of scattering-aware self-supervised SAR ship detection. 
 
 ## Overall framework
 
-The following data-free schematic follows the two-stage workflow of Figure 1. The original paper figure contains SAR image examples and is not included in this release pending confirmation of redistribution rights.
+![Overall S²-ShipNet framework — scattering-guided SSL and pseudo-label-guided detector refinement](docs/figures/F-3.webp)
+
+*Figure 1. Overall two-stage S²-ShipNet architecture (author-supplied framework illustration). The SAR example panels illustrate the workflow; they are not independent quantitative evaluation results. The labels “unlabeled” describe training images with annotations withheld during SSL, and “simulated” refers to synthetic SAR augmentation/injection rather than a calibrated physical simulation.*
+
+<details>
+<summary>Data-free schematic of the workflow</summary>
+
 
 ```mermaid
 flowchart TB
@@ -52,6 +58,8 @@ flowchart TB
     class K,L,M,R,T,U,V filter
 ```
 
+</details>
+
 The SGTAM saliency is a fixed intensity-based scattering proxy, not a calibrated physical backscatter estimate. Stage 1 learns features by predicting masked intensities; Stage 2 introduces teacher-assisted pseudo-labels and gated multi-scale SAME/SSA detector refinement.
 
 See [reproducibility and experimental scope](docs/REPRODUCIBILITY.md) for the comparison protocols, limitations and local evidence audit.
@@ -79,7 +87,7 @@ python -c "import torch, torchvision, ultralytics, mamba_ssm; print(torch.__vers
 
 ## Data and preparation
 
-No SAR images, labels, synthetic images, per-image manifests, raw predictions, image-derived figures, proprietary datasets, pretrained weights or trained checkpoints are distributed in this candidate. Obtain authorized SSTD and SSDD data and the necessary source models independently. See the historical data-build and audit scripts; do not copy test images into training or pretraining.
+No raw SAR images, labels, synthetic image files, per-image manifests, raw predictions, proprietary datasets, pretrained weights or trained checkpoints are distributed. The single author-supplied composite framework figure is included with the author's confirmation; no other image-containing figures are distributed. Obtain authorized SSTD and SSDD data and the necessary source models independently. See the historical data-build and audit scripts; do not copy test images into training or pretraining.
 
 - SSTD: 676 real labeled training images, 149 real validation images, 147 held-out real test images; 928 synthetic training images. The E3 pseudo-label release adds 190 views (2,195 boxes). Synthetic augmentation uses training sources only. Stage 1 uses image intensity without labels. For SGPLG filter calibration, 64 training-parent photometric views are used with annotations; 192 separate training-parent views form the diagnostic pool. The held-out validation and test images are not used for this calibration.
 - SSDD: 800 training, 116 validation, 232 test; 12 training-pool duplicates of official test images excluded. The SSDD proposed model was trained independently, without synthetic SSDD data.
@@ -143,7 +151,7 @@ The driver scans overlapping 1024-pixel tiles (stride 768), applies ownership fi
 
 MSFA-YOLO and SAR-NanoShipNet results are independent paper-based reimplementations, not official complete author implementations. SAR-NanoShipNet uses author modules from commit b60291e40fa5902f5064f50d7153a5749a52b018; obtain the source separately with appropriate permission (historical upstream: https://github.com/Z-Yuhao/1). MSFA-YOLO reference DOI: 10.1109/ACCESS.2024.3365777. SAR-NanoShipNet reference DOI: 10.1016/j.isprsjprs.2025.12.006. Review each dependency and code license before publication.
 
-Figure 7 was completed using the corrected Grad-CAM recovery workflow; it is qualitative evidence of activation patterns, not independent verification of physical scattering fidelity. Image-containing figures are intentionally excluded.
+Figure 7 was completed using the corrected Grad-CAM recovery workflow; it is qualitative evidence of activation patterns, not independent verification of physical scattering fidelity. Except for the approved composite architecture figure in this README, image-containing figures are intentionally excluded.
 
 ### Selected held-out test results
 

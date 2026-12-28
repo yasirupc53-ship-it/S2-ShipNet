@@ -8,11 +8,12 @@ The repository contains a curated historical source snapshot, aggregate experime
 - Original 15 aggregate tables and 30 validation-record entries. No numerical results were changed.
 - Corrected Grad-CAM source plus the exact locally delivered qualitative driver for Figures 6, 8, 9, 10 and 11 (SHA-256 `61d6ed090472361aadbc113f77420190a11315f050d0a0ffb489425b6fbddbea`).
 - Corrected large-scene prediction V2 (SHA-256 `67c1d82c4b1f247a3f34cb4677056d7b0e3a5843761e02999809665f185ee244`), the only full-scene inference driver in the release. Its drawing fix was exercised locally; no earlier exploratory version or output is included.
+- The original author-supplied composite framework figure, `docs/figures/F-3.webp` (SHA-256 `c3bc6ab1004ec2f7ebd1683f5f18f960fe821223fdb11863de472ea011a185fe`), approved by the author for inclusion. This is the only permitted image and is not a release of the underlying SAR data.
 - A data-free diagram (in README), setup instructions, paper citation template, protocol/limitation notes, a source-record audit, and a file allowlist checker.
 
 ## What remains local
 
-No authorized SAR image files, datasets, raw labels, per-image manifests, checkpoint binaries, per-image predictions, image-containing figures, scene-review CSVs, earlier large-scene driver versions, or generated large-scene outputs (Figure 12) are included. Ordinary-image prediction, the published qualitative rendering driver and the corrected large-scene V2 driver are supplied, but outputs remain local. Third-party SAR-NanoShipNet author modules are acquired separately, subject to permission. The existing historical source snapshot includes workstation paths and data-specific references; these are retained for experimental traceability, not as portable configuration or a license to redistribute underlying material. Do not blindly execute historical inventory scripts or download/load untrusted weights.
+No separately distributed SAR image files, datasets, raw labels, per-image manifests, checkpoint binaries, per-image predictions, other image-containing figures, scene-review CSVs, earlier large-scene driver versions, or generated large-scene outputs (Figure 12) are included. The author-approved F-3 composite figure is the only image exception. Ordinary-image prediction, the published qualitative rendering driver and the corrected large-scene V2 driver are supplied, but outputs remain local. Third-party SAR-NanoShipNet author modules are acquired separately, subject to permission. The existing historical source snapshot includes workstation paths and data-specific references; these are retained for experimental traceability, not as portable configuration or a license to redistribute underlying material. Do not blindly execute historical inventory scripts or download/load untrusted weights.
 
 ## Local review before commit
 
@@ -36,7 +37,7 @@ The original scripts and aggregate CSVs must not be changed to force a successfu
 Stage only the named new or revised release files:
 
 ```bash
-git add -- .gitignore .gitattributes README.md CITATION.md docs/REPRODUCIBILITY.md docs/RELEASE_REVIEW.md docs/release_file_manifest.json tools/verify_release_evidence.py tools/check_release_files.py generate_s2shipnet_qualitative_v1.py predict_s2shipnet_large_scene_v2.py
+git add -- .gitignore .gitattributes README.md CITATION.md docs/REPRODUCIBILITY.md docs/RELEASE_REVIEW.md docs/release_file_manifest.json tools/verify_release_evidence.py tools/check_release_files.py generate_s2shipnet_qualitative_v1.py predict_s2shipnet_large_scene_v2.py docs/figures/F-3.webp
 python tools/check_release_files.py --staged
 git --no-pager diff --cached --stat
 git status --short
@@ -56,7 +57,7 @@ The allowlist verifies staged paths and exact contents against the reviewed snap
 - Verify the final journal metadata and report any material changes to the previously accepted results transparently.
 - Confirm authors' permission, code ownership, and third-party license obligations, including Ultralytics-dependent extensions and external author modules; no license granting redistribution is supplied yet. Keep private until resolved.
 - Check that Figs. 6–12 in the manuscript correspond to real locally saved outputs from the reported checkpoints. Do not claim independent accuracy for unverified crops or the illustrative large scene.
-- Check that restricted data, labels, checkpoints, and image-derived outputs stay local; do not attach them to GitHub Releases, issues, or README.
+- Apart from the one explicitly approved composite framework figure, check that restricted data, labels, checkpoints, and image-derived outputs stay local; do not attach them to GitHub Releases, issues, or README. The author's confirmation is specific to F-3 and is not an independent review of third-party redistribution rights.
 - Disclose actual AI assistance and ensure authors verify the code, interpretation and final paper according to journal requirements.
 - Do not claim all benchmarks use identical training budgets, that every detector converged, or that S²-ShipNet wins every metric.
 - A syntax/hash audit does not establish runtime correctness, perfect leakage protection, physical scattering fidelity, or licensing compliance. Full GPU reproducibility requires the authorized original data, weights and environment.

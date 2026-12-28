@@ -18,6 +18,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "docs/release_file_manifest.json"
+APPROVED_FIGURE = "docs/figures/F-3.webp"
+APPROVED_FIGURE_SHA256 = "c3bc6ab1004ec2f7ebd1683f5f18f960fe821223fdb11863de472ea011a185fe"
 FORBIDDEN = {
     ".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp", ".gif",
     ".jp2", ".pdf", ".docx", ".pt", ".pth", ".ckpt", ".safetensors",
@@ -54,6 +56,8 @@ def path_policy(name):
             not any(x in ("", ".", "..") for x in p.parts), "Unsafe path")
     require(not ({s.casefold() for s in p.parts[:-1]} & PRIVATE_DIRS),
             f"Private directory: {name}")
+    if name == APPROVED_FIGURE:
+        return  # Exact path only; its approved SHA-256 is checked below.
     require(p.suffix.lower() not in FORBIDDEN and p.suffix.lower() in ALLOWED_SUFFIXES,
             f"Disallowed file type: {name}")
     # Only the corrected, explicitly reviewed large-scene driver may be released.
@@ -98,6 +102,10 @@ def git_index():
     return out
 
 def validated(raw, name):
+    if name == APPROVED_FIGURE:
+        require(raw[:4] == b"RIFF" and raw[8:12] == b"WEBP", "Approved figure format changed")
+        require(digest(raw) == APPROVED_FIGURE_SHA256, "Approved framework figure bytes changed")
+        return
     require(b"\x00" not in raw, f"Unexpected binary content: {name}")
     require(all(not rx.search(raw) for rx in SECRET_PATTERNS), f"Credential-like pattern: {name}")
     try:
@@ -133,7 +141,8 @@ def main():
         require(len(expected) == manifest["file_count"], "Manifest count differs")
         require("source_manifest.json" in expected and "metrics/provenance.json" in expected
                 and "generate_s2shipnet_qualitative_v1.py" in expected
-                and "predict_s2shipnet_large_scene_v2.py" in expected, "Required release records missing")
+                and "predict_s2shipnet_large_scene_v2.py" in expected
+                and APPROVED_FIGURE in expected, "Required release records missing")
 
         # Do not scan arbitrary local files or follow symlinks.
         for name, row in sorted(expected.items()):
@@ -156,10 +165,10 @@ def main():
                     row = expected[name]
                     require(len(raw) == row["bytes"] and digest(raw) == row["sha256"],
                             f"Staged bytes differ: {name}; check line endings or unexpected edits")
-            print(f"PASS: Git index contains exactly {len(allowed)} approved regular text files.")
+            print(f"PASS: Git index contains exactly {len(allowed)} approved regular files (one exact composite framework image; remaining files are text).")
 
         print(f"PASS: {len(expected)} expected files match their reviewed SHA-256 and byte counts.")
-        print("PASS: included Python syntax, JSON, file-type policy, and basic credential-pattern checks.")
+        print("PASS: included Python syntax, JSON, exact framework-figure hash, file-type policy, and basic credential-pattern checks.")
         print("No data read, training, inference, Git commit, or upload performed.")
         print("Review ownership, permissions, manuscript consistency, and any earlier Git history separately.")
         if not a.staged:

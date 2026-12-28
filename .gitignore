@@ -53,6 +53,7 @@ test/
 images/
 labels/
 *.webp
+!/docs/figures/F-3.webp
 *.bmp
 *.gif
 *.jp2
