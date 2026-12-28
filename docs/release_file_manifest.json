@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "file_count": 174,
-  "description": "Reviewed archive files; manifest excludes itself; one author-approved framework image",
+  "file_count": 175,
+  "description": "V5 reviewed archive; manifest excludes itself; F1 PDF and matching PNG are the only binary exceptions",
   "files": [
     {
       "path": ".gitattributes",
@@ -10,8 +10,8 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "bc70c66bf38fa11c01b45a3111a5f3d66f276454a066e91a8b18b37547fdfb9f",
-      "bytes": 944
+      "sha256": "ed5e51c26a0e49bbdac28fc55f90369eee62a878314d4130d82bdb919f77e8b3",
+      "bytes": 1287
     },
     {
       "path": "CITATION.md",
@@ -25,8 +25,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "2de5469187fffefb01652b0c20950088d365bc581c3fc42fcb8386be911c56cb",
-      "bytes": 24032
+      "sha256": "7e9c5141702bc036496ed7ead68a140c2a06f9df511e2da6af72fb662639111b",
+      "bytes": 24472
     },
     {
       "path": "analyze_s2shipnet_tables8_9_v1.py",
@@ -110,18 +110,23 @@
     },
     {
       "path": "docs/RELEASE_REVIEW.md",
-      "sha256": "c7a23c21866712dd64dd442f1fcccc4789459f0c286c41fb95637e984184d050",
-      "bytes": 5742
+      "sha256": "febf6a7a64c0a12b41d9b40edaf00fb6fd2320c7cb2b72ca03174a6308fa36a7",
+      "bytes": 6489
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "sha256": "5e91b9fd7719a5229144ba157e9269818963acbf824159bc9008fe36be7570fe",
-      "bytes": 9703
+      "sha256": "1c84536932db155ac0135c2d24d8ef04cd0b2cfaa3f0591cb79184492d47aafb",
+      "bytes": 10241
     },
     {
-      "path": "docs/figures/F-3.webp",
-      "sha256": "c3bc6ab1004ec2f7ebd1683f5f18f960fe821223fdb11863de472ea011a185fe",
-      "bytes": 235724
+      "path": "docs/figures/F1.pdf",
+      "sha256": "3af3fed78877b835e3cbee49f9276e1deb2a1ebe20e1d68debe9c6e2312b8ba0",
+      "bytes": 18930524
+    },
+    {
+      "path": "docs/figures/F1.png",
+      "sha256": "d26b176340f6295044e91a5b4cb02df1fb43acc1d02c7e16207e5b6b1c0c68cc",
+      "bytes": 2665500
     },
     {
       "path": "evaluate_s2shipnet_ssdd_table_s1_v1.py",
@@ -430,8 +435,8 @@
     },
     {
       "path": "release_review.json",
-      "sha256": "e7eaecbf170285bd918f7ab61a3f4275576393bb0de136852071ef91add80629",
-      "bytes": 716
+      "sha256": "731a74fb1f4c39a495b1c65c92d510b0469cb73778c12768c3b699034fe8663b",
+      "bytes": 1102
     },
     {
       "path": "requirements-lock.txt",
@@ -825,8 +830,8 @@
     },
     {
       "path": "tools/check_release_files.py",
-      "sha256": "d96c1f8c7bbcbadad4e8e42bf2627dd2ed4b8f93aa128486c95bd6fa14dfca85",
-      "bytes": 8610
+      "sha256": "43e3d3d636839860892c85cae8e200d267c99451bf15707530d5bf0645e6f1c7",
+      "bytes": 9183
     },
     {
       "path": "tools/verify_release_evidence.py",

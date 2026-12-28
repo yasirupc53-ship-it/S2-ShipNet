@@ -13,5 +13,13 @@
     "Check all console-transcribed aggregate rows against original local reports.",
     "Confirm paper citation, third-party licenses and release permissions.",
     "Do not add restricted data, checkpoints or image-derived outputs."
-  ]
+  ],
+  "release_version": "V5",
+  "framework_files": {
+    "docs/figures/F1.pdf": "3af3fed78877b835e3cbee49f9276e1deb2a1ebe20e1d68debe9c6e2312b8ba0",
+    "docs/figures/F1.png": "d26b176340f6295044e91a5b4cb02df1fb43acc1d02c7e16207e5b6b1c0c68cc"
+  },
+  "historical_source_and_metrics_unchanged": true,
+  "exploratory_experiments_distributed": false,
+  "prediction_outputs_distributed": false
 }

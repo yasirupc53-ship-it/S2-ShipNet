@@ -15,6 +15,7 @@ __pycache__/
 *.npy
 *.npz
 *.png
+!/docs/figures/F1.png
 *.jpg
 *.jpeg
 *.tif
@@ -53,7 +54,6 @@ test/
 images/
 labels/
 *.webp
-!/docs/figures/F-3.webp
 *.bmp
 *.gif
 *.jp2
@@ -65,6 +65,7 @@ labels/
 *.shx
 *.gpkg
 *.pdf
+!/docs/figures/F1.pdf
 *.docx
 *.ipynb_checkpoints/
 *.log
@@ -84,3 +85,13 @@ predictions*.json
 credentials.json
 secrets.json
 .netrc
+
+# Local follow-up analyses and release-builder inputs are not part of the paper archive.
+reviewed_ship_labels.json
+review_s2shipnet_check_v*.py
+render_s2shipnet_manuscript_v*.py
+compare_s2shipnet_crops_*.py
+refine_s2shipnet_figure7_v*.py
+finalize_s2shipnet_figures_v*.py
+prepare_s2shipnet_github_v*.py
+publication_review/

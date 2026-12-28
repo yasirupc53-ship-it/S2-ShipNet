@@ -18,8 +18,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "docs/release_file_manifest.json"
-APPROVED_FIGURE = "docs/figures/F-3.webp"
-APPROVED_FIGURE_SHA256 = "c3bc6ab1004ec2f7ebd1683f5f18f960fe821223fdb11863de472ea011a185fe"
+APPROVED_FIGURES = {'docs/figures/F1.pdf': '3af3fed78877b835e3cbee49f9276e1deb2a1ebe20e1d68debe9c6e2312b8ba0', 'docs/figures/F1.png': 'd26b176340f6295044e91a5b4cb02df1fb43acc1d02c7e16207e5b6b1c0c68cc'}
 FORBIDDEN = {
     ".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp", ".gif",
     ".jp2", ".pdf", ".docx", ".pt", ".pth", ".ckpt", ".safetensors",
@@ -30,7 +29,7 @@ PRIVATE_DIRS = {
     ".git", ".venv", "__pycache__", "ssdd", "datasets", "train", "val",
     "test", "results", "runs", "external_models", "logs", "reports",
     "weights", "checkpoints", "predictions", "check", "test_for_trail",
-    "large scene", "large_scene",
+    "large scene", "large_scene", "outputs", "publication_review", "images", "labels",
 }
 # These are high-signal patterns, not a comprehensive security audit.
 SECRET_PATTERNS = (
@@ -56,14 +55,18 @@ def path_policy(name):
             not any(x in ("", ".", "..") for x in p.parts), "Unsafe path")
     require(not ({s.casefold() for s in p.parts[:-1]} & PRIVATE_DIRS),
             f"Private directory: {name}")
-    if name == APPROVED_FIGURE:
-        return  # Exact path only; its approved SHA-256 is checked below.
+    if name in APPROVED_FIGURES:
+        return  # Exact author-supplied framework paths only.
     require(p.suffix.lower() not in FORBIDDEN and p.suffix.lower() in ALLOWED_SUFFIXES,
             f"Disallowed file type: {name}")
     # Only the corrected, explicitly reviewed large-scene driver may be released.
     require(name == "predict_s2shipnet_large_scene_v2.py" or
             not p.name.lower().startswith(("predict_s2shipnet_large_scene", "predict_s2shipnet_check",
-                                            "figure12_large_scene", "scene_labels", "sstd_scene_labels")),
+                                            "figure12_large_scene", "scene_labels", "sstd_scene_labels",
+                                            "review_s2shipnet_check", "render_s2shipnet_manuscript",
+                                            "compare_s2shipnet_crops", "refine_s2shipnet_figure7",
+                                            "finalize_s2shipnet_figures", "reviewed_ship_labels",
+                                            "predictions", "raw_predictions")),
             f"Local-only artifact: {name}")
     if not p.suffix:
         require(name in ALLOWED_NOSUFFIX, f"Unapproved extensionless file: {name}")
@@ -102,9 +105,10 @@ def git_index():
     return out
 
 def validated(raw, name):
-    if name == APPROVED_FIGURE:
-        require(raw[:4] == b"RIFF" and raw[8:12] == b"WEBP", "Approved figure format changed")
-        require(digest(raw) == APPROVED_FIGURE_SHA256, "Approved framework figure bytes changed")
+    if name in APPROVED_FIGURES:
+        signature = b"%PDF-" if name.endswith(".pdf") else b"\x89PNG\r\n\x1a\n"
+        require(raw.startswith(signature), "Approved figure format changed")
+        require(digest(raw) == APPROVED_FIGURES[name], "Approved framework figure bytes changed")
         return
     require(b"\x00" not in raw, f"Unexpected binary content: {name}")
     require(all(not rx.search(raw) for rx in SECRET_PATTERNS), f"Credential-like pattern: {name}")
@@ -142,7 +146,7 @@ def main():
         require("source_manifest.json" in expected and "metrics/provenance.json" in expected
                 and "generate_s2shipnet_qualitative_v1.py" in expected
                 and "predict_s2shipnet_large_scene_v2.py" in expected
-                and APPROVED_FIGURE in expected, "Required release records missing")
+                and set(APPROVED_FIGURES).issubset(expected), "Required release records missing")
 
         # Do not scan arbitrary local files or follow symlinks.
         for name, row in sorted(expected.items()):
@@ -165,10 +169,10 @@ def main():
                     row = expected[name]
                     require(len(raw) == row["bytes"] and digest(raw) == row["sha256"],
                             f"Staged bytes differ: {name}; check line endings or unexpected edits")
-            print(f"PASS: Git index contains exactly {len(allowed)} approved regular files (one exact composite framework image; remaining files are text).")
+            print(f"PASS: Git index contains exactly {len(allowed)} approved regular files (one framework PDF and its exact PNG preview; remaining files are text).")
 
         print(f"PASS: {len(expected)} expected files match their reviewed SHA-256 and byte counts.")
-        print("PASS: included Python syntax, JSON, exact framework-figure hash, file-type policy, and basic credential-pattern checks.")
+        print("PASS: included Python syntax, JSON, exact framework PDF/PNG hashes, file-type policy, and basic credential-pattern checks.")
         print("No data read, training, inference, Git commit, or upload performed.")
         print("Review ownership, permissions, manuscript consistency, and any earlier Git history separately.")
         if not a.staged:

@@ -6,7 +6,9 @@ Research implementation of scattering-aware self-supervised SAR ship detection. 
 
 ## Overall framework
 
-![Overall S²-ShipNet framework — scattering-guided SSL and pseudo-label-guided detector refinement](docs/figures/F-3.webp)
+![Overall S²-ShipNet framework — scattering-guided SSL and pseudo-label-guided detector refinement](docs/figures/F1.png)
+
+[Download the original framework PDF](docs/figures/F1.pdf).
 
 *Figure 1. Overall two-stage S²-ShipNet architecture (author-supplied framework illustration). The SAR example panels illustrate the workflow; they are not independent quantitative evaluation results. The labels “unlabeled” describe training images with annotations withheld during SSL, and “simulated” refers to synthetic SAR augmentation/injection rather than a calibrated physical simulation.*
 
@@ -64,6 +66,8 @@ The SGTAM saliency is a fixed intensity-based scattering proxy, not a calibrated
 
 See [reproducibility and experimental scope](docs/REPRODUCIBILITY.md) for the comparison protocols, limitations and local evidence audit.
 
+**V5 release scope:** documentation-only framework refresh of V4. The original experiment code, aggregate results and checkpoint references are unchanged. The subsequent 768-pixel custom-crop inference and alternative attribution experiments are local exploratory work, not part of the accepted-paper benchmark, and are not distributed here. No new prediction outputs are included.
+
 This release preserves the versioned experimental drivers and architecture modules, including historical recovery scripts. It separates held-out test measurements, validation measurements, and the training-pool pseudo-label diagnostic.
 
 ## Environment
@@ -87,7 +91,7 @@ python -c "import torch, torchvision, ultralytics, mamba_ssm; print(torch.__vers
 
 ## Data and preparation
 
-No raw SAR images, labels, synthetic image files, per-image manifests, raw predictions, proprietary datasets, pretrained weights or trained checkpoints are distributed. The single author-supplied composite framework figure is included with the author's confirmation; no other image-containing figures are distributed. Obtain authorized SSTD and SSDD data and the necessary source models independently. See the historical data-build and audit scripts; do not copy test images into training or pretraining.
+No raw SAR images, labels, synthetic image files, per-image manifests, raw predictions, proprietary datasets, pretrained weights or trained checkpoints are distributed. The author-supplied Figure 1 is included as its original PDF and a matching README PNG preview; no other image-containing figures are distributed. Obtain authorized SSTD and SSDD data and the necessary source models independently. See the historical data-build and audit scripts; do not copy test images into training or pretraining.
 
 - SSTD: 676 real labeled training images, 149 real validation images, 147 held-out real test images; 928 synthetic training images. The E3 pseudo-label release adds 190 views (2,195 boxes). Synthetic augmentation uses training sources only. Stage 1 uses image intensity without labels. For SGPLG filter calibration, 64 training-parent photometric views are used with annotations; 192 separate training-parent views form the diagnostic pool. The held-out validation and test images are not used for this calibration.
 - SSDD: 800 training, 116 validation, 232 test; 12 training-pool duplicates of official test images excluded. The SSDD proposed model was trained independently, without synthetic SSDD data.
