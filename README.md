@@ -16,24 +16,32 @@ S²-ShipNet consists of two stages: scattering-guided self-supervised pretrainin
 
 The repository includes model implementations, experimental scripts and reported results. See [Reproducibility](docs/REPRODUCIBILITY.md) for experimental protocols, release scope and limitations.
 
-## Environment
+## Installation
 
-Recorded workstation: Windows 11 + WSL, NVIDIA GeForce RTX 5070 Ti (16 GB); Python 3.10.12, PyTorch 2.7.1+cu128, CUDA 12.8, Ultralytics 8.4.257. The dependency snapshot is captured from the local active environment by the release builder. Use a dedicated environment; installation of CUDA wheels depends on OS and driver compatibility.
+The recorded training environment used Python 3.10.12, PyTorch 2.7.1+cu128, CUDA 12.8, Ultralytics 8.4.257, and an NVIDIA RTX 5070 Ti (16 GB) under Ubuntu/WSL.
+
+Clone the repository and create a dedicated environment (Linux or WSL):
 
 ```bash
+git clone https://github.com/yasirupc53-ship-it/S2-ShipNet.git
+cd S2-ShipNet
+
 python3.10 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
+python -m pip install --upgrade pip setuptools wheel
 python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements-lock.txt
 ```
 
-Requirements may need platform-specific adjustment. The lock file excludes direct/private package URLs and CUDA-specific torch wheels. Check CUDA before training.
+Check the installation:
 
 ```bash
 python -m pip check
-python -c "import torch, torchvision, ultralytics, mamba_ssm; print(torch.__version__, torchvision.__version__, ultralytics.__version__, torch.cuda.is_available())"
+python -c "import torch, torchvision, ultralytics, mamba_ssm; print(torch.__version__, torchvision.__version__, ultralytics.__version__); print('CUDA available:', torch.cuda.is_available())"
+python -m unittest s2shipnet_stage1_architecture_v2.tests.test_data_contract -v
 ```
+
+The lock file records the original packages; compiled Mamba/CUDA dependencies may require a compatible CUDA toolkit and compiler. Stop if installation, imports or CUDA checks fail. A clean installation on another machine has not been independently verified.
 
 ## Data and preparation
 
@@ -71,6 +79,64 @@ python run_s2shipnet_table6_v1.py test --suite PATH_PRINTED_BY_PREPARE
 ```
 
 The provided scripts preserve the original experimental workflows. Follow the module READMEs for data preparation, training, evaluation and inference. Reproduction requires authorized datasets, compatible checkpoints, external dependencies and appropriate local path configuration. See [Reproducibility](docs/REPRODUCIBILITY.md) for execution requirements and limitations.
+
+## How to use
+
+### Training and evaluation
+
+The historical training drivers require the original authorized data, manifests, run artifacts and compatible environment. For a new experiment, adapt paths and artifact references in a separate working copy, record the new protocol, and retain the provenance checks. In the original prepared experiment tree, the following are the principal entry points.
+
+**Stage 1 — self-supervised pretraining.** Prepare the training-only pool as described in the [Stage 1 guide](s2shipnet_stage1_architecture_v2/README.md). Run the GPU/data verification and use the exact report path it prints. Review the separate pilot before starting full training.
+
+```bash
+python -m s2shipnet_stage1_architecture_v2.tests.verify_architecture
+VERIFY=/path/to/verification_report.json
+python -m s2shipnet_stage1_architecture_v2.scripts.train_stage1 --verification "$VERIFY" --pilot-steps 16
+python -m s2shipnet_stage1_architecture_v2.scripts.train_stage1 --verification "$VERIFY"
+```
+
+**Stage 2 — detector refinement.** The proposed E3 detector uses the transferred SAME encoder, SSA and the approved SGPLG pseudo-label release. See the [E2 implementation](s2shipnet_stage2_e2_v1/README.md), `run_s2shipnet_e3_sgplg_v2.py` and `run_s2shipnet_e3_training_v1.py`. With the original frozen inputs available, run:
+
+```bash
+python -u run_s2shipnet_e3_training_v1.py pilot
+python -u run_s2shipnet_e3_training_v1.py full --pilot-run /path/to/completed/pilot
+```
+
+Use the pilot directory printed by the first command. The E3 historical driver checks the specific approved pseudo-label release and initialization hashes; it is not a generic trainer for arbitrary datasets. The original Table 2 evaluation requires the frozen comparison checkpoints and test data:
+
+```bash
+python -u evaluate_s2shipnet_table2_v1.py all
+```
+
+These examples reference the archived workflows; the complete run sequence and comparison scripts are listed above.
+
+### Predict a new SAR image with a compatible checkpoint
+
+A trained S²-ShipNet E3 checkpoint is required; model weights are not included. If you have a trusted compatible checkpoint from your own training or authorized access, this example uses the archived model class and the ordinary-image visualization settings (1024 pixels, confidence 0.25). Run it from the repository root in the compatible CUDA environment, replacing both paths.
+
+```python
+from pathlib import Path
+import torch
+from ultralytics import YOLO
+from s2shipnet_stage2_e2_v1.models.e2 import E2DetectionModel
+
+checkpoint = Path("/path/to/trusted_s2shipnet_checkpoint.pt")
+image = Path("/path/to/authorized_sar_image.png")
+
+assert checkpoint.is_file() and image.is_file()
+assert torch.cuda.is_available(), "A compatible CUDA environment is required"
+model = YOLO(str(checkpoint))
+assert isinstance(model.model, E2DetectionModel)
+assert getattr(model.model, "same_encoder", None) is not None
+
+model.predict(
+    source=str(image), imgsz=1024, conf=0.25, iou=0.70,
+    max_det=300, device=0, quantize=None, augment=False,
+    save=True, project="results/user_inference", name="predict"
+)
+```
+
+This example is illustrative and has not been GPU-tested on a fresh checkout. Use only trusted serialized checkpoints. It saves local predictions, does not require image labels, and does not establish accuracy or reproduce the paper's test metrics.
 
 ### Qualitative figures and ordinary-image prediction
 
@@ -317,7 +383,7 @@ Validation-only records remain separate in [aggregate metrics](metrics/) and are
 
 See `CITATION.md` for the citation template. Publication metadata and licensing must be finalized by the authors before public release. Do not redistribute Ultralytics-dependent or external model source without confirming the applicable permissions and obligations. Keep the repository private until the authors have completed that review.
 
-## Verify before publishing
+## Reproducibility Verification
 
 ```bash
 python tools/verify_release_evidence.py --archive-only
@@ -325,4 +391,4 @@ python tools/verify_release_evidence.py --project-root /path/to/original/S2-Ship
 python tools/check_release_files.py --staged
 ```
 
-The first command checks historical bytes and the released numerical records; the second checks the original experiment reports locally. The third checks all tracked/staged Git paths and bytes against the reviewed release manifest. The checks do not rerun training or establish release rights. See [release review](docs/RELEASE_REVIEW.md) for Git staging instructions and limitations.
+These commands verify the archived code and results, the original experiment reports (if available), and repository file integrity. They do not rerun training or verify redistribution rights. See [Release review](docs/RELEASE_REVIEW.md) for details.
