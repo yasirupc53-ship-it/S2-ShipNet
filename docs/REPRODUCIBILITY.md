@@ -40,3 +40,9 @@ The included qualitative driver is the exact copy supplied for the completed loc
 ## V5 documentation update
 
 The single framework illustration was refreshed from the supplied F1 PDF. No source architecture, training/evaluation setting, checkpoint reference or aggregate metric changed. The later exploratory custom-crop 768-pixel predictions, manually reviewed crop annotations and alternative attribution experiments remain local; they are not part of the frozen paper benchmark. The original qualitative and full-scene drivers are preserved without results. Do not treat an unverified crop as a held-out test image.
+
+Figure 1 is an illustrative framework diagram, not independent quantitative evaluation. “Unlabeled” denotes training images with annotations withheld during self-supervised learning; “simulated” denotes synthetic SAR augmentation/injection rather than calibrated physical simulation.
+
+## Execution requirements
+
+Some historical drivers reference original workstation paths, frozen run IDs, external source modules or exact checkpoint hashes. Rebuild required artifacts locally or adapt paths in a separate working copy while preserving the archived source and provenance checks. Full reproduction from a fresh checkout has not been independently validated. For inference, use the corresponding evaluator and compatible architecture, and load only trusted serialized checkpoints.

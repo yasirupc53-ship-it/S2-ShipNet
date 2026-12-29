@@ -10,7 +10,7 @@ Official implementation of S²-ShipNet for SAR ship detection using scattering-g
 
 [Download the original framework PDF](docs/figures/F1.pdf).
 
-*Figure 1. Overall two-stage S²-ShipNet architecture (author-supplied framework illustration). The SAR example panels illustrate the workflow; they are not independent quantitative evaluation results. The labels “unlabeled” describe training images with annotations withheld during SSL, and “simulated” refers to synthetic SAR augmentation/injection rather than a calibrated physical simulation.*
+*Figure 1. Overview of the S²-ShipNet framework.*
 
 S²-ShipNet consists of two stages: scattering-guided self-supervised pretraining using intensity-based saliency (a scattering proxy, not calibrated backscatter), followed by pseudo-label-guided detection refinement with SAME and SSA.
 
@@ -70,7 +70,7 @@ python run_s2shipnet_table6_v1.py full --suite PATH_PRINTED_BY_PREPARE
 python run_s2shipnet_table6_v1.py test --suite PATH_PRINTED_BY_PREPARE
 ```
 
-These are historical drivers, **not a turnkey fresh-checkout pipeline**. Some reference frozen run IDs, absolute original workstation paths, external source modules, or checkpoint hashes. Rebuild the required data/artifacts locally or adapt paths in a separate working copy while preserving this source snapshot. Do not bypass provenance checks. See the module README files and original arguments for preparation, training and evaluation. For inference, load the correct architecture and its compatible checkpoint using the corresponding evaluator; do not load an untrusted serialized checkpoint. Full reproduction needs authorized data and artifacts not included here.
+The provided scripts preserve the original experimental workflows. Follow the module READMEs for data preparation, training, evaluation and inference. Reproduction requires authorized datasets, compatible checkpoints, external dependencies and appropriate local path configuration. See [Reproducibility](docs/REPRODUCIBILITY.md) for execution requirements and limitations.
 
 ### Qualitative figures and ordinary-image prediction
 
