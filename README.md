@@ -150,24 +150,22 @@ python -u generate_s2shipnet_qualitative_v1.py predict --source /path/to/authori
 
 `overlays` creates Figs. 6, 8 and 10 from stored predictions; `all` also generates Figs. 9 and 11 with actual gradients. `predict` runs new ordinary-image inference using the frozen proposed detector and checks its checkpoint hash. It does not measure accuracy, and outputs remain local. Qualitative overlays use a display confidence of 0.25 and IoU 0.50 for annotation matching, independently from the AP evaluation protocol. Do not treat custom crops as independently held-out samples without verifying lineage.
 
-### Optional large-scene prediction (Fig. 12)
+### Large-scene prediction (Fig. 12)
 
-The corrected, locally exercised `predict_s2shipnet_large_scene_v2.py` is included as an optional illustrative inference driver. Run in the original authorized WSL project with its frozen proposed checkpoint. For large TIFFs, a compatible Rasterio installation is required (the local workflow used the separately installed Rasterio reader). Inspect the file first and run prediction only when inspection reports `ready_for_prediction: true`.
+Run in the original authorized project with the frozen S²-ShipNet checkpoint and compatible Rasterio for large TIFFs. Predict only if inspection reports `ready_for_prediction: true`.
 
 ```bash
 python -u predict_s2shipnet_large_scene_v2.py inspect --source /path/to/authorized/scene.tif
 python -u predict_s2shipnet_large_scene_v2.py predict --source /path/to/authorized/scene.tif
 ```
 
-The driver scans overlapping 1024-pixel tiles (stride 768), applies ownership filtering and global NMS, and renders overview and illustrative zoom views. V2 fixes drawing-coordinate clipping at zoom boundaries without altering predictions or inference settings. The earlier V1 driver, source SAR imagery, per-scene predictions, generated figures, and results folders are not distributed. Large-scene predictions are not independently verified ship counts or quantitative accuracy results. Source provenance must be verified separately for any independent-test claim.
+The driver uses overlapping 1024-pixel tiles (stride 768). Outputs are illustrative and remain local; see [Reproducibility](docs/REPRODUCIBILITY.md) for details.
 
 ## Results and scope
 
 `metrics/` contains aggregate values, with separate files for validation and test and provenance in `metrics/provenance.json`. The release builder cross-checks the available main test summary CSVs against the recorded two-decimal console values; other console transcriptions are marked as such. No per-image output is included. Absolute differences between percentage metrics are percentage points. Table 7 is an offline training-pool pseudo-label diagnostic (192 views), not test detection accuracy. Manual training annotations select filter profiles on the separate 64-view calibration set; the diagnostic group is not the independent test set. Table 9 contains 1,008 small, 162 medium and only 5 large test instances. Table 8 has 92 offshore, 23 harbor and 32 dense-clutter test scenes. Complexity values are estimated counted GFLOPs and measured FPS at batch 1, FP32. Table 10 is direct cross-dataset evaluation without target adaptation.
 
 MSFA-YOLO and SAR-NanoShipNet results are independent paper-based reimplementations, not official complete author implementations. SAR-NanoShipNet uses author modules from commit b60291e40fa5902f5064f50d7153a5749a52b018; obtain the source separately with appropriate permission (historical upstream: https://github.com/Z-Yuhao/1). MSFA-YOLO reference DOI: 10.1109/ACCESS.2024.3365777. SAR-NanoShipNet reference DOI: 10.1016/j.isprsjprs.2025.12.006. Review each dependency and code license before publication.
-
-Figure 7 was completed using the corrected Grad-CAM recovery workflow; it is qualitative evidence of activation patterns, not independent verification of physical scattering fidelity. Except for the approved composite architecture figure in this README, image-containing figures are intentionally excluded.
 
 ### Selected held-out test results
 

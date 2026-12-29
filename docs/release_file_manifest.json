@@ -25,8 +25,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "941fb9b74854d593984685eae182a274f9a54cd650b6f678bd8fbdd3526dddcf",
-      "bytes": 24619
+      "sha256": "f641807951915dce2ac0ef5eeea079275cf93c4e64e9a0383da15a2983895a76",
+      "bytes": 23639
     },
     {
       "path": "analyze_s2shipnet_tables8_9_v1.py",
