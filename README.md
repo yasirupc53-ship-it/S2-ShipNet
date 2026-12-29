@@ -377,6 +377,15 @@ Separate SSDD training campaign (no synthetic SSDD images); the proposed model d
 
 Validation-only records remain separate in [aggregate metrics](metrics/) and are not mixed into these held-out tables. See [experimental protocols](docs/REPRODUCIBILITY.md) and [metric provenance](metrics/provenance.json) for the original evidence and limitations.
 
+## Acknowledgements
+
+We gratefully acknowledge the developers and contributors of the following open-source projects that support this research:
+
+- [Ultralytics](https://github.com/ultralytics/ultralytics)
+- [YOLOv12](https://github.com/sunsmarterjie/yolov12)
+- [Mamba](https://github.com/state-spaces/mamba)
+- [PyTorch](https://github.com/pytorch/pytorch)
+
 ## Citation and license
 
 See [CITATION.md](CITATION.md) for citation information. Original S²-ShipNet code is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only). Third-party components retain their applicable terms. This code license does not grant redistribution rights to datasets, model weights or the author-supplied framework illustration. See [Reproducibility](docs/REPRODUCIBILITY.md) for scope and requirements.
