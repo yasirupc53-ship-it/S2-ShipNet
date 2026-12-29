@@ -9,7 +9,7 @@ The repository contains a curated historical source snapshot, aggregate experime
 - Corrected Grad-CAM source plus the exact locally delivered qualitative driver for Figures 6, 8, 9, 10 and 11 (SHA-256 `61d6ed090472361aadbc113f77420190a11315f050d0a0ffb489425b6fbddbea`).
 - Corrected large-scene prediction V2 (SHA-256 `67c1d82c4b1f247a3f34cb4677056d7b0e3a5843761e02999809665f185ee244`), the only full-scene inference driver in the release. Its drawing fix was exercised locally; no earlier exploratory version or output is included.
 - The replacement author-supplied Figure 1, `docs/figures/F1.pdf` (SHA-256 `3af3fed78877b835e3cbee49f9276e1deb2a1ebe20e1d68debe9c6e2312b8ba0`) and its aspect-preserving README preview `docs/figures/F1.png` (SHA-256 `d26b176340f6295044e91a5b4cb02df1fb43acc1d02c7e16207e5b6b1c0c68cc`). These are two formats of the same framework illustration and the only permitted binary-figure files. No underlying separate SAR data is distributed.
-- A data-free diagram (in README), setup instructions, paper citation template, protocol/limitation notes, a source-record audit, and a file allowlist checker.
+- Setup instructions, paper citation template, protocol/limitation notes, a source-record audit, a file allowlist checker, and the author-selected AGPL-3.0-only code license.
 
 ## What remains local
 
@@ -55,7 +55,7 @@ The allowlist verifies staged paths and exact contents against the reviewed snap
 ## Human approval before public release
 
 - Verify the final journal metadata and report any material changes to the previously accepted results transparently.
-- Confirm authors' permission, code ownership, and third-party license obligations, including Ultralytics-dependent extensions and external author modules; no license granting redistribution is supplied yet. Keep private until resolved.
+- The authors selected AGPL-3.0-only for the original code. Confirm and retain evidence of code ownership, authors' permissions, third-party license compatibility, notices and corresponding-source obligations, including the Ultralytics-dependent extensions and external author modules. The declaration is not an independent compliance audit. Keep private if any obligation or permission remains unresolved.
 - Check that Figs. 6–12 in the manuscript correspond to real locally saved outputs from the reported checkpoints. Do not claim independent accuracy for unverified crops or the illustrative large scene.
 - Apart from the one explicitly approved composite framework figure, check that restricted data, labels, checkpoints, and image-derived outputs stay local; do not attach them to GitHub Releases, issues, or README. The author's confirmation is specific to the supplied F1 framework and is not an independent review of third-party redistribution rights.
 - Disclose actual AI assistance and ensure authors verify the code, interpretation and final paper according to journal requirements.

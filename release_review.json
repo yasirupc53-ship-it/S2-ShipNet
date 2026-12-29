@@ -21,5 +21,12 @@
   },
   "historical_source_and_metrics_unchanged": true,
   "exploratory_experiments_distributed": false,
-  "prediction_outputs_distributed": false
+  "prediction_outputs_distributed": false,
+  "code_license": {
+    "spdx": "AGPL-3.0-only",
+    "scope": "original S²-ShipNet software; third-party terms preserved",
+    "declared_by": "repository owner, by explicit confirmation when running the updater",
+    "independently_verified_permissions": false,
+    "original_experiment_files_and_metrics_unchanged": true
+  }
 }

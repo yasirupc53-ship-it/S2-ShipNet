@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "file_count": 175,
-  "description": "V5 reviewed archive; manifest excludes itself; F1 PDF and matching PNG are the only binary exceptions",
+  "description": "V5 reviewed archive; manifest excludes itself; F1 PDF and matching PNG are the only binary exceptions; author-directed AGPL-3.0-only code license declaration",
   "files": [
     {
       "path": ".gitattributes",
@@ -19,14 +19,14 @@
       "bytes": 1363
     },
     {
-      "path": "LICENSE_NOT_SET.md",
-      "sha256": "9e3fe3188740014b860e96939077f781faecfa0c16380889e6ad5a7deb833a0c",
-      "bytes": 143
+      "path": "LICENSE",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "bytes": 34523
     },
     {
       "path": "README.md",
-      "sha256": "f641807951915dce2ac0ef5eeea079275cf93c4e64e9a0383da15a2983895a76",
-      "bytes": 23639
+      "sha256": "f5af0a0483c8ea640dc4997683267de03c010a0a23166208dba81ec147c0e7fe",
+      "bytes": 23729
     },
     {
       "path": "analyze_s2shipnet_tables8_9_v1.py",
@@ -110,13 +110,13 @@
     },
     {
       "path": "docs/RELEASE_REVIEW.md",
-      "sha256": "febf6a7a64c0a12b41d9b40edaf00fb6fd2320c7cb2b72ca03174a6308fa36a7",
-      "bytes": 6489
+      "sha256": "59484081b2a533920014728922bf377da91096f60c225e393d33978699e40a21",
+      "bytes": 6674
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "sha256": "62f19014380e4409480cc497de5487d2c8854d35f6e822b178e06bb53b532457",
-      "bytes": 11029
+      "sha256": "750a28b3d45709d49fa2f54713517ffb532775f0b2eba2fc34fccc5717a6b44a",
+      "bytes": 11346
     },
     {
       "path": "docs/figures/F1.pdf",
@@ -435,8 +435,8 @@
     },
     {
       "path": "release_review.json",
-      "sha256": "731a74fb1f4c39a495b1c65c92d510b0469cb73778c12768c3b699034fe8663b",
-      "bytes": 1102
+      "sha256": "798b47248bdfd2ef02b85f89378e69ad853a457be5ccb57266d77dfb00572e41",
+      "bytes": 1430
     },
     {
       "path": "requirements-lock.txt",
@@ -830,8 +830,8 @@
     },
     {
       "path": "tools/check_release_files.py",
-      "sha256": "43e3d3d636839860892c85cae8e200d267c99451bf15707530d5bf0645e6f1c7",
-      "bytes": 9183
+      "sha256": "ac5f2c099b4bb8b43e903de41e3f45815831716a24db01301dd74cb19ce2bf70",
+      "bytes": 9194
     },
     {
       "path": "tools/verify_release_evidence.py",

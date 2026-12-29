@@ -379,7 +379,7 @@ Validation-only records remain separate in [aggregate metrics](metrics/) and are
 
 ## Citation and license
 
-See `CITATION.md` for the citation template. Publication metadata and licensing must be finalized by the authors before public release. Do not redistribute Ultralytics-dependent or external model source without confirming the applicable permissions and obligations. Keep the repository private until the authors have completed that review.
+See [CITATION.md](CITATION.md) for citation information. Original S²-ShipNet code is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only). Third-party components retain their applicable terms. This code license does not grant redistribution rights to datasets, model weights or the author-supplied framework illustration. See [Reproducibility](docs/REPRODUCIBILITY.md) for scope and requirements.
 
 ## Reproducibility Verification
 

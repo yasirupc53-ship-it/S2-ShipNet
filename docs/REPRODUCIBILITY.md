@@ -31,7 +31,7 @@ The historic execution drivers rely on the paths, versioned run IDs, data hashes
 
 ## Permissions and citation
 
-Cite the accepted article using its verified author list, title, publication year and DOI once assigned. A public code license must be selected by the authors after checking ownership and relevant third-party terms, including the Ultralytics-dependent model extensions. The repository does not redistribute the author source modules of SAR-NanoShipNet; those are loaded from a separately obtained pinned source repository. The original dependency pins are recorded; they are not a guarantee that a clean installation will succeed on every platform. CUDA and compiled Mamba dependencies require compatible versions.
+Cite the accepted article using its verified author list, title, publication year and DOI once assigned. The authors have selected AGPL-3.0-only for the original S²-ShipNet code (see [LICENSE](../LICENSE)). Third-party materials remain subject to their applicable licenses and notices. The code license does not grant redistribution rights to SAR data, weights, or the framework illustration. The authors are responsible for confirming ownership, license compatibility and satisfying corresponding-source and notice obligations, including those of the Ultralytics-dependent extensions. The repository does not redistribute the author source modules of SAR-NanoShipNet; those are loaded from a separately obtained pinned source repository. The original dependency pins are recorded; they are not a guarantee that a clean installation will succeed on every platform. CUDA and compiled Mamba dependencies require compatible versions.
 
 ## Qualitative figure evidence
 

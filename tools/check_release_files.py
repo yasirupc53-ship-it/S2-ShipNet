@@ -41,7 +41,7 @@ SECRET_PATTERNS = (
     re.compile(rb"https?://[^\s/:@]+:[^\s/@]+@[^\s/]+"),
 )
 ALLOWED_SUFFIXES = {".py", ".md", ".json", ".csv", ".txt", ""}
-ALLOWED_NOSUFFIX = {".gitignore", ".gitattributes"}
+ALLOWED_NOSUFFIX = {".gitignore", ".gitattributes", "LICENSE"}
 ALLOWED_TXT = {"requirements-lock.txt"}
 
 def require(condition, message):
